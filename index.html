@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__NAME__ のポートフォリオ｜毎日の「めんどう」を小さなアプリに</title>
+<meta name="description" content="個人やお店の「ちょっと困っている」を、スマホで使える小さなウェブアプリにします。作品：Mybook検索（電子書籍2200冊の最新巻と発売日が分かるアプリ）。">
+<meta property="og:title" content="__NAME__ のポートフォリオ">
+<meta property="og:description" content="毎日の「めんどう」を、スマホで使える小さなアプリにします。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-text">
+    <p class="who">__NAME__</p>
+    <h1>毎日の「めんどう」を、<br>スマホで使える<br>小さなアプリにします。</h1>
+    <p class="lead">個人の方やお店の「ちょっと困っている」を聞いて、すぐに使える形にして、ネットに公開するところまでお手伝いします。</p>
+    <p class="hero-links">
+      <a class="btn" href="https://syao02111.github.io/mybook-kensaku/" target="_blank" rel="noopener">作ったアプリを触ってみる</a>
+      <a class="btn ghost" href="#work">作品の説明を読む</a>
+    </p>
+  </div>
+  <figure class="phone hero-phone">
+    <img src="images/mybook-search.jpg" alt="Mybook検索で「薬屋のひとりごと」を検索した画面。漫画は17巻まで出ていて、次の18巻は2027年2月25日発売と表示されている" width="390" height="844">
+  </figure>
+</header>
+
+<main>
+  <section id="work" class="work">
+    <h2><img class="app-icon" src="images/mybook-icon.svg" alt="" width="44" height="44">Mybook検索</h2>
+    <p class="sub">電子書籍を2200冊持っている友人のための、本棚アプリ</p>
+
+    <div class="story">
+      <div>
+        <h3>困っていたこと</h3>
+        <p>友人は ebookjapan で漫画と小説を約2200冊買っています。「いま何巻まで出ているか」「次の巻はいつ出るか」を作品ごとに調べるのが大変で、持っている巻の記録も、漫画と小説が混ざって分かりにくくなっていました。</p>
+      </div>
+      <div>
+        <h3>作ったもの</h3>
+        <p>作品名で探すと、漫画版と小説版それぞれの最新巻、次の巻の発売日、表紙が一度に出るアプリです。iPhone のホーム画面に置けば、ふつうのアプリと同じように開けます。持っている巻は、ebookjapan の本棚の文字を貼り付けるだけでまとめて取り込めます。</p>
+      </div>
+      <div>
+        <h3>工夫したところ</h3>
+        <ul>
+          <li><b>パソコンを切っていても動く。</b>無料で使える置き場（GitHub Pages）に公開したので、使い続けても費用はかかりません。</li>
+          <li><b>記録はスマホの中だけ。</b>持っている本の記録を、外のどこにも送りません。</li>
+          <li><b>2200冊でも止まらない取り込み。</b>貼り付けた瞬間に本棚に並び、細かい情報は裏で少しずつ埋めます。相手のサイトが混んでいる時は、自動で待ってやり直します。</li>
+          <li><b>使えなくなった道も乗り換える。</b>最初に使う予定だった楽天の窓口が何日も開かなかったため、国立国会図書館の公開データに切り替えて完成させました。</li>
+          <li><b>壊れにくく作る。</b>62通りの自動の点検を用意し、直すたびに全部を確かめています。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="shots" aria-label="Mybook検索の画面">
+      <figure class="phone"><img src="images/mybook-search.jpg" alt="検索の画面。漫画版と小説版の最新巻と次巻の発売日が並ぶ" width="390" height="844" loading="lazy"><figcaption>検索：漫画と小説を分けて表示</figcaption></figure>
+      <figure class="phone"><img src="images/mybook-work.jpg" alt="作品の画面。最新巻と次巻の発売日の文と、1巻からの巻の一覧が並び、持っている巻に印を付けられる" width="390" height="844" loading="lazy"><figcaption>作品：持っている巻に印を付ける</figcaption></figure>
+      <figure class="phone"><img src="images/mybook-shelf.jpg" alt="本棚の画面。漫画と小説の冊数と、作品ごとに次に買う巻と次巻の発売日が出ている" width="390" height="844" loading="lazy"><figcaption>本棚：持っている巻と次に買う巻</figcaption></figure>
+    </div>
+
+    <dl class="facts">
+      <div><dt>使う人</dt><dd>友人1人（iPhone）</dd></div>
+      <div><dt>作った期間</dt><dd>3日（公開後も使いながら改良）</dd></div>
+      <div><dt>使ったもの</dt><dd>HTML・CSS・JavaScript、国立国会図書館サーチ、Google Books、GitHub Pages</dd></div>
+      <div><dt>かかる費用</dt><dd>0円</dd></div>
+    </dl>
+    <p><a class="btn" href="https://syao02111.github.io/mybook-kensaku/" target="_blank" rel="noopener">Mybook検索を開く</a></p>
+  </section>
+
+  <section class="can">
+    <h2>お手伝いできること</h2>
+    <ul class="can-list">
+      <li><b>スマホで使える小さなアプリ</b><span>記録帳、予約や在庫のメモ、計算、チェックリストなど。ホーム画面に置いて使えます。</span></li>
+      <li><b>調べ物を自動にするページ</b><span>公開されているデータを集めて、知りたいことだけを一覧にします。</span></li>
+      <li><b>お店や活動の紹介ページ</b><span>1枚で分かるページを作って、ネットに公開するところまで行います。</span></li>
+      <li><b>今あるページの手直し</b><span>読みにくい、スマホで崩れる、といった所を直します。</span></li>
+    </ul>
+  </section>
+
+  <section class="flow">
+    <h2>進め方</h2>
+    <ol>
+      <li><b>困りごとを聞く</b><span>何に困っていて、誰が使うのかを、メッセージで教えてください。専門の言葉は要りません。</span></li>
+      <li><b>形を決める</b><span>画面の様子と、できること・できないことを短くまとめてお見せします。</span></li>
+      <li><b>作る</b><span>AI（Claude）を使って作るので、小さな物なら早く形になります。途中の画面もお見せします。</span></li>
+      <li><b>公開する</b><span>スマホで開けるアドレスをお渡しします。置き場は無料のものを選べます。</span></li>
+      <li><b>使ってみて直す</b><span>実際に使ってみて気になった所を直します。</span></li>
+    </ol>
+  </section>
+
+  <section class="contact">
+    <h2>ご相談</h2>
+    <p>クラウドワークス、またはココナラのメッセージからご連絡ください。「こんな物は作れる？」という段階のご相談でも大丈夫です。</p>
+  </section>
+</main>
+
+<footer>
+  <p>Mybook検索の本の情報：国立国会図書館サーチ（CC BY 4.0）、出版情報登録センター（JPRO）。表紙：Google Books。</p>
+</footer>
+</body>
+</html>
