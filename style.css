@@ -75,6 +75,8 @@ h3 { font-size: 17px; margin: 0 0 6px; color: var(--green); }
 .facts div { display: grid; grid-template-columns: 8em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 .facts dt { color: var(--ink-2); }
 .facts dd { margin: 0; }
+.note { color: var(--ink-2); font-size: 14px; margin: 0 0 8px; }
+.work + .work { border-top: 1px solid var(--rule); margin-top: 64px; }
 
 /* できること・進め方 */
 .can-list, .flow ol { list-style: none; margin: 20px 0 0; padding: 0; }

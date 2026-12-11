@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>らくらく堂のポートフォリオ｜毎日の「めんどう」を小さなアプリに</title>
-<meta name="description" content="個人やお店の「ちょっと困っている」を、スマホで使える小さなウェブアプリにします。作品：Mybook検索（電子書籍2200冊の最新巻と発売日が分かるアプリ）。">
+<meta name="description" content="個人やお店の「ちょっと困っている」を、スマホで使える小さなウェブアプリにします。作品：Mybook検索（電子書籍2200冊の最新巻と発売日が分かるアプリ）、味帖（夫婦で使うお店と料理の記録アプリ）。">
 <meta property="og:title" content="らくらく堂のポートフォリオ">
 <meta property="og:description" content="毎日の「めんどう」を、スマホで使える小さなアプリにします。">
 <meta property="og:type" content="website">
@@ -74,6 +74,46 @@
     <p><a class="btn" href="https://syao02111.github.io/mybook-kensaku/" target="_blank" rel="noopener">Mybook検索を開く</a></p>
   </section>
 
+  <section id="work-ajicho" class="work">
+    <h2>味帖 AJICHO</h2>
+    <p class="sub">夫婦ふたりで使う、お店と料理の記録アプリ</p>
+
+    <div class="story">
+      <div>
+        <h3>困っていたこと</h3>
+        <p>友人夫婦は、外食したお店で「おいしかった料理」と「もう頼まない料理」をメモアプリに書いていました。次に同じお店へ行ったとき、そのメモを探して開くのが面倒で、夫婦で同じメモを見ることもできませんでした。</p>
+      </div>
+      <div>
+        <h3>作ったもの</h3>
+        <p>店名か料理名を入れると、その料理が「好き（❤️）」か「苦手（💔）」かと、星の数がすぐ出るアプリです。夫婦それぞれの iPhone で同じ記録を見られます。写真や感想も残せて、住所を押すと地図、電話番号を押すと電話がつながります。</p>
+      </div>
+      <div>
+        <h3>工夫したところ</h3>
+        <ul>
+          <li><b>ふたりだけが見られる。</b>記録はネット上の保管場所（Firebase）に置き、ログインした夫婦2人しか読み書きできない決まりにしました。</li>
+          <li><b>お店の中の弱い電波でも止まらない。</b>保存ボタンを押すとすぐ次の画面へ進み、つながった時に記録が送られます。一度開いた記録は、電波が無くても見られます。</li>
+          <li><b>入力を少なく。</b>店名を入れてボタンを押すと、住所と電話番号をネット（OpenStreetMap）から探して入れます。「どりあ」と打っても「ドリア」が見つかるように、ひらがな・カタカナの違いは気にせず探せます。</li>
+          <li><b>使う人の声で直す。</b>公開後に「食べた日が分からない時がある」と言われ、「大体夏くらい」のように、ことばで書ける欄を足しました。</li>
+          <li><b>壊れにくく作る。</b>62通りの自動の点検を用意し、直すたびに全部を確かめています。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="shots" aria-label="味帖の画面">
+      <figure class="phone"><img src="images/ajicho-search.jpg" alt="「どりあ」で探した画面。2つのお店と、ミラノ風ドリアに赤いハート、星5つが出ている" width="390" height="844" loading="lazy"><figcaption>探す：店名でも料理名でも</figcaption></figure>
+      <figure class="phone"><img src="images/ajicho-shop.jpg" alt="お店の画面。住所と電話のボタンの下に、好きな料理と苦手な料理が分かれて並ぶ" width="390" height="844" loading="lazy"><figcaption>お店：好きと苦手を分けて表示</figcaption></figure>
+      <figure class="phone"><img src="images/ajicho-dish.jpg" alt="料理を記録する画面。好き・ふつう・苦手を選ぶボタン、星、感想、写真、食べた日の欄がある" width="390" height="844" loading="lazy"><figcaption>記録：❤️か💔と、星と感想</figcaption></figure>
+    </div>
+
+    <dl class="facts">
+      <div><dt>使う人</dt><dd>友人夫婦2人（どちらも iPhone）</dd></div>
+      <div><dt>作った期間</dt><dd>2日（公開後も要望を聞いて改良）</dd></div>
+      <div><dt>使ったもの</dt><dd>TypeScript、Preact、Firebase（ログイン・記録の保管・公開）、OpenStreetMap</dd></div>
+      <div><dt>かかる費用</dt><dd>0円（Firebase の無料の範囲）</dd></div>
+    </dl>
+    <p class="note">夫婦2人だけが使うアプリのため、触れる見本は公開していません。画面は見本の記録で撮ったものです。</p>
+  </section>
+
   <section class="can">
     <h2>お手伝いできること</h2>
     <ul class="can-list">
@@ -102,7 +142,7 @@
 </main>
 
 <footer>
-  <p>Mybook検索の本の情報：国立国会図書館サーチ（CC BY 4.0）、出版情報登録センター（JPRO）。表紙：Google Books。</p>
+  <p>Mybook検索の本の情報：国立国会図書館サーチ（CC BY 4.0）、出版情報登録センター（JPRO）。表紙：Google Books。<br>味帖の住所検索：© OpenStreetMap contributors。</p>
 </footer>
 </body>
 </html>
