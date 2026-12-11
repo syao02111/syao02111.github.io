@@ -3,146 +3,330 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>らくらく堂のポートフォリオ｜毎日の「めんどう」を小さなアプリに</title>
-<meta name="description" content="個人やお店の「ちょっと困っている」を、スマホで使える小さなウェブアプリにします。作品：Mybook検索（電子書籍2200冊の最新巻と発売日が分かるアプリ）、味帖（夫婦で使うお店と料理の記録アプリ）。">
-<meta property="og:title" content="らくらく堂のポートフォリオ">
-<meta property="og:description" content="毎日の「めんどう」を、スマホで使える小さなアプリにします。">
+<title>らくらく堂｜業務効率化・自動化のポートフォリオ</title>
+<meta name="description" content="Excelの関数・管理表づくり、データ整理やリスト作成、スマホで使える小さなツールの制作を請け負う「らくらく堂」の作品集です。ご依頼はココナラ・クラウドワークス・ランサーズから。">
+<meta property="og:title" content="らくらく堂｜業務効率化・自動化のポートフォリオ">
+<meta property="og:description" content="手作業の「めんどう」を、Excelと小さな仕組みで片づけます。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://syao02111.github.io/images/og.png">
 <meta property="og:url" content="https://syao02111.github.io/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
-<header class="hero">
+<nav class="bar" aria-label="ページ内の移動">
+  <a class="brand" href="#top"><img src="images/logo.png" alt="" width="32" height="32">らくらく堂</a>
+  <div class="bar-links">
+    <a href="#works">作品</a>
+    <a href="#services">できること</a>
+    <a href="#profile">経歴</a>
+    <a class="bar-cta" href="#order">依頼する</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
   <div class="hero-text">
-    <p class="who">らくらく堂</p>
-    <h1>毎日の「めんどう」を、<br>スマホで使える<br>小さなアプリにします。</h1>
-    <p class="lead">個人の方やお店の「ちょっと困っている」を聞いて、すぐに使える形にして、ネットに公開するところまでお手伝いします。</p>
+    <p class="who">らくらく堂｜業務効率化・自動化</p>
+    <h1><span class="ph">手作業の「めんどう」を、</span><span class="ph">Excelと小さな仕組みで</span><span class="ph">片づけます。</span></h1>
+    <p class="lead">Excelの関数や管理表づくり、データの整理・リスト作り、スマホで使える小さなツールの制作を、ひとりで請け負っています。下の作品は、どれも実際に動くものです。</p>
     <p class="hero-links">
-      <a class="btn" href="https://syao02111.github.io/mybook-kensaku/" target="_blank" rel="noopener">作ったアプリを触ってみる</a>
-      <a class="btn ghost" href="#work">作品の説明を読む</a>
+      <a class="btn" href="#order">依頼の窓口を見る</a>
+      <a class="btn ghost" href="#works">作品を見る</a>
     </p>
   </div>
-  <figure class="phone hero-phone">
-    <img src="images/mybook-search.jpg" alt="Mybook検索で「薬屋のひとりごと」を検索した画面。漫画は17巻まで出ていて、次の18巻は2027年2月25日発売と表示されている" width="390" height="844">
+
+  <figure class="sheet" aria-labelledby="sheet-cap">
+    <div class="sheet-top">
+      <span class="sheet-name">有給休暇の計算</span>
+      <span class="sheet-fx">fx</span>
+      <span class="sheet-formula" id="fx">=付与日数(入社日, 今日)</span>
+    </div>
+    <div class="sheet-grid" role="group" aria-label="入社日を入れると有給の日数が出ます">
+      <div class="hd corner"></div><div class="hd">A</div><div class="hd">B</div>
+      <div class="rn">1</div><div class="c label">入社日</div>
+      <div class="c active"><label class="sr" for="hire">入社日</label><input id="hire" type="date" value="2022-04-01"></div>
+      <div class="rn">2</div><div class="c label">勤続</div><div class="c out" id="o-len">-</div>
+      <div class="rn">3</div><div class="c label">今の付与日数</div><div class="c out big" id="o-days">-</div>
+      <div class="rn">4</div><div class="c label">次の付与日</div><div class="c out" id="o-next">-</div>
+      <div class="rn">5</div><div class="c label">次の付与日数</div><div class="c out" id="o-nextdays">-</div>
+    </div>
+    <figcaption id="sheet-cap">入社日を変えてみてください。下の「有給休暇管理シート」と同じ計算を、このページで動かしています（労働基準法の基本ルール、出勤率8割以上の場合）。</figcaption>
   </figure>
 </header>
 
 <main>
-  <section id="work" class="work">
-    <h2><img class="app-icon" src="images/mybook-icon.svg" alt="" width="44" height="44">Mybook検索</h2>
-    <p class="sub">電子書籍を2200冊持っている友人のための、本棚アプリ</p>
+  <section id="works" class="works">
+    <div class="sec-head">
+      <h2>作品</h2>
+      <p>Excelの見本、公開中のウェブツール、知人のために作ったアプリ、販売中の配信ツールです。</p>
+    </div>
 
-    <div class="story">
-      <div>
-        <h3>困っていたこと</h3>
-        <p>友人は ebookjapan で漫画と小説を約2200冊買っています。「いま何巻まで出ているか」「次の巻はいつ出るか」を作品ごとに調べるのが大変で、持っている巻の記録も、漫画と小説が混ざって分かりにくくなっていました。</p>
-      </div>
-      <div>
-        <h3>作ったもの</h3>
-        <p>作品名で探すと、漫画版と小説版それぞれの最新巻、次の巻の発売日、表紙が一度に出るアプリです。iPhone のホーム画面に置けば、ふつうのアプリと同じように開けます。持っている巻は、ebookjapan の本棚の文字を貼り付けるだけでまとめて取り込めます。</p>
-      </div>
-      <div>
-        <h3>工夫したところ</h3>
+    <article class="work wide">
+      <div class="work-text">
+        <p class="kind">Excel・管理表</p>
+        <h3>有給休暇管理シート（見本）</h3>
+        <p>入社日と有給を取った日を入れるだけで、一人ひとりの付与日数・残り・消える日数・次に付与される日が出る管理表です。会社でよくある「有給の残りを手で数えている」状態をなくすために作りました。</p>
         <ul>
-          <li><b>パソコンを切っていても動く。</b>無料で使える置き場（GitHub Pages）に公開したので、使い続けても費用はかかりません。</li>
-          <li><b>記録はスマホの中だけ。</b>持っている本の記録を、外のどこにも送りません。</li>
-          <li><b>2200冊でも止まらない取り込み。</b>貼り付けた瞬間に本棚に並び、細かい情報は裏で少しずつ埋めます。相手のサイトが混んでいる時は、自動で待ってやり直します。</li>
-          <li><b>使えなくなった道も乗り換える。</b>最初に使う予定だった楽天の窓口が何日も開かなかったため、国立国会図書館の公開データに切り替えて完成させました。</li>
-          <li><b>壊れにくく作る。</b>62通りの自動の点検を用意し、直すたびに全部を確かめています。</li>
+          <li>入力するのは黄色のセルだけ。約400人分まで入ります。</li>
+          <li>出勤率が8割未満の年は付与しない、2年たった分は消える、などの決まりを関数で組んでいます。</li>
+          <li>年5日の取得が足りない人は、一覧で赤く表示されます。</li>
         </ul>
       </div>
-    </div>
-
-    <div class="shots" aria-label="Mybook検索の画面">
-      <figure class="phone"><img src="images/mybook-search.jpg" alt="検索の画面。漫画版と小説版の最新巻と次巻の発売日が並ぶ" width="390" height="844" loading="lazy"><figcaption>検索：漫画と小説を分けて表示</figcaption></figure>
-      <figure class="phone"><img src="images/mybook-work.jpg" alt="作品の画面。最新巻と次巻の発売日の文と、1巻からの巻の一覧が並び、持っている巻に印を付けられる" width="390" height="844" loading="lazy"><figcaption>作品：持っている巻に印を付ける</figcaption></figure>
-      <figure class="phone"><img src="images/mybook-shelf.jpg" alt="本棚の画面。漫画と小説の冊数と、作品ごとに次に買う巻と次巻の発売日が出ている" width="390" height="844" loading="lazy"><figcaption>本棚：持っている巻と次に買う巻</figcaption></figure>
-    </div>
-
-    <dl class="facts">
-      <div><dt>使う人</dt><dd>友人1人（iPhone）</dd></div>
-      <div><dt>作った期間</dt><dd>3日（公開後も使いながら改良）</dd></div>
-      <div><dt>使ったもの</dt><dd>HTML・CSS・JavaScript、国立国会図書館サーチ、Google Books、GitHub Pages</dd></div>
-      <div><dt>かかる費用</dt><dd>0円</dd></div>
-    </dl>
-    <p><a class="btn" href="https://syao02111.github.io/mybook-kensaku/" target="_blank" rel="noopener">Mybook検索を開く</a></p>
-  </section>
-
-  <section id="work-ajicho" class="work">
-    <h2>味帖 AJICHO</h2>
-    <p class="sub">夫婦ふたりで使う、お店と料理の記録アプリ</p>
-
-    <div class="story">
-      <div>
-        <h3>困っていたこと</h3>
-        <p>友人夫婦は、外食したお店で「おいしかった料理」と「もう頼まない料理」をメモアプリに書いていました。次に同じお店へ行ったとき、そのメモを探して開くのが面倒で、夫婦で同じメモを見ることもできませんでした。</p>
+      <div class="table-wrap" role="region" aria-label="有給休暇管理シートの一覧シートの一部" tabindex="0">
+        <table class="xl">
+          <caption>「一覧」シートの一部（氏名は架空、基準日 2026年12月11日）</caption>
+          <thead><tr><th>番号</th><th>氏名</th><th>入社日</th><th>今回の付与</th><th>繰越</th><th>取得</th><th>残り</th><th>次回付与日</th></tr></thead>
+          <tbody>
+            <tr><td>E001</td><td>加藤 彩</td><td>2023/12/23</td><td>12</td><td>11</td><td>3</td><td class="em">20</td><td>2027/06/23</td></tr>
+            <tr><td>E002</td><td>松本 翔太</td><td>2022/06/30</td><td>14</td><td>12</td><td>3.5</td><td class="em">22.5</td><td>2026/12/30</td></tr>
+            <tr><td>E004</td><td>松本 蓮</td><td>2026/07/01</td><td>未付与</td><td>0</td><td>0</td><td class="em">0</td><td>2027/01/01</td></tr>
+            <tr><td>E006</td><td>中村 彩</td><td>2018/08/08</td><td class="warn">0</td><td>20</td><td>5.5</td><td class="em">14.5</td><td>2027/02/08</td></tr>
+            <tr><td>E008</td><td>高橋 結衣</td><td>2016/12/27</td><td>20</td><td>20</td><td>2</td><td class="em">38</td><td>2027/06/27</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note">E006 は直近1年の出勤率が75%のため、今回の付与は0日になっています。</p>
       </div>
-      <div>
-        <h3>作ったもの</h3>
-        <p>店名か料理名を入れると、その料理が「好き（❤️）」か「苦手（💔）」かと、星の数がすぐ出るアプリです。夫婦それぞれの iPhone で同じ記録を見られます。写真や感想も残せて、住所を押すと地図、電話番号を押すと電話がつながります。</p>
-      </div>
-      <div>
-        <h3>工夫したところ</h3>
+      <dl class="facts">
+        <div><dt>形式</dt><dd>Excel（.xlsx）。Googleスプレッドシートにも移せます</dd></div>
+        <div><dt>中身</dt><dd>使い方・一覧・設定・従業員・取得記録・計算の6シート</dd></div>
+      </dl>
+    </article>
+
+    <article class="work wide">
+      <div class="work-text">
+        <p class="kind">データ収集・リスト作成</p>
+        <h3>営業リスト（見本：上越市の工務店）</h3>
+        <p>Googleマップで「上越市 工務店」を調べ、会社名・業種・住所・電話番号・ホームページ・評価と口コミ数を1件ずつ確かめてまとめたリストです。</p>
         <ul>
-          <li><b>ふたりだけが見られる。</b>記録はネット上の保管場所（Firebase）に置き、ログインした夫婦2人しか読み書きできない決まりにしました。</li>
-          <li><b>お店の中の弱い電波でも止まらない。</b>保存ボタンを押すとすぐ次の画面へ進み、つながった時に記録が送られます。一度開いた記録は、電波が無くても見られます。</li>
-          <li><b>入力を少なく。</b>店名を入れてボタンを押すと、住所と電話番号をネット（OpenStreetMap）から探して入れます。「どりあ」と打っても「ドリア」が見つかるように、ひらがな・カタカナの違いは気にせず探せます。</li>
-          <li><b>使う人の声で直す。</b>公開後に「食べた日が分からない時がある」と言われ、「大体夏くらい」のように、ことばで書ける欄を足しました。</li>
-          <li><b>壊れにくく作る。</b>62通りの自動の点検を用意し、直すたびに全部を確かめています。</li>
+          <li>重複を除いて12件。調べた条件と日付を別シートに残しています。</li>
+          <li>ホームページが無い会社は備考に書き、営業の優先候補が分かるようにしました。</li>
         </ul>
       </div>
-    </div>
+      <div class="table-wrap" role="region" aria-label="営業リストの一部" tabindex="0">
+        <table class="xl">
+          <caption>「リスト」シートの一部（取得日 2026年11月27日）</caption>
+          <thead><tr><th>No</th><th>会社名</th><th>電話番号</th><th>ホームページ</th><th>備考</th></tr></thead>
+          <tbody>
+            <tr><td>3</td><td>START HOME 有限会社星野材木店</td><td>025-523-3303</td><td>あり</td><td></td></tr>
+            <tr><td>5</td><td>Wood Village（横尾建設工業株式会社）</td><td>025-522-4500</td><td>あり</td><td></td></tr>
+            <tr><td>9</td><td>クレバリーホーム 上越店</td><td>025-512-9834</td><td>あり</td><td></td></tr>
+            <tr><td>11</td><td>小林工務店</td><td>025-524-7265</td><td>なし</td><td class="em">HPなし・優先候補</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <dl class="facts">
+        <div><dt>形式</dt><dd>Excel（.xlsx）／Googleスプレッドシート</dd></div>
+        <div><dt>載せた項目</dt><dd>会社名、業種、住所、電話番号、ホームページ、Google評価、口コミ数、備考</dd></div>
+      </dl>
+    </article>
 
-    <div class="shots" aria-label="味帖の画面">
-      <figure class="phone"><img src="images/ajicho-search.jpg" alt="「どりあ」で探した画面。2つのお店と、ミラノ風ドリアに赤いハート、星5つが出ている" width="390" height="844" loading="lazy"><figcaption>探す：店名でも料理名でも</figcaption></figure>
-      <figure class="phone"><img src="images/ajicho-shop.jpg" alt="お店の画面。住所と電話のボタンの下に、好きな料理と苦手な料理が分かれて並ぶ" width="390" height="844" loading="lazy"><figcaption>お店：好きと苦手を分けて表示</figcaption></figure>
-      <figure class="phone"><img src="images/ajicho-dish.jpg" alt="料理を記録する画面。好き・ふつう・苦手を選ぶボタン、星、感想、写真、食べた日の欄がある" width="390" height="844" loading="lazy"><figcaption>記録：❤️か💔と、星と感想</figcaption></figure>
-    </div>
+    <div class="work-pair">
+      <article class="work">
+        <figure class="phone"><img src="images/calc-furusato.webp" alt="ふるさと納税の上限額を計算する画面。年収500万円・独身を選ぶと、上限の目安61,000円が大きく出ている" width="390" height="844" loading="lazy"></figure>
+        <div class="work-text">
+          <p class="kind">ウェブツール（公開中）</p>
+          <h3>らくらく堂の計算ツール</h3>
+          <p>ふるさと納税の上限額、医療費控除で戻るお金、副業の確定申告が必要かどうかを、登録なしで計算できるサイトです。入れた数字はブラウザの中だけで計算し、どこにも送りません。</p>
+          <dl class="facts">
+            <div><dt>使ったもの</dt><dd>HTML・CSS・JavaScript、Cloudflare Pages</dd></div>
+            <div><dt>かかる費用</dt><dd>0円（無料の公開場所）</dd></div>
+          </dl>
+          <p><a class="text-link" href="https://rakuraku-keisan.pages.dev/" target="_blank" rel="noopener">計算ツールを開く</a></p>
+        </div>
+      </article>
 
-    <dl class="facts">
-      <div><dt>使う人</dt><dd>友人夫婦2人（どちらも iPhone）</dd></div>
-      <div><dt>作った期間</dt><dd>2日（公開後も要望を聞いて改良）</dd></div>
-      <div><dt>使ったもの</dt><dd>TypeScript、Preact、Firebase（ログイン・記録の保管・公開）、OpenStreetMap</dd></div>
-      <div><dt>かかる費用</dt><dd>0円（Firebase の無料の範囲）</dd></div>
-    </dl>
-    <p class="note">夫婦2人だけが使うアプリのため、触れる見本は公開していません。画面は見本の記録で撮ったものです。</p>
+      <article class="work">
+        <figure class="phone"><img src="images/mybook-search.jpg" alt="Mybook検索で作品を探した画面。漫画版と小説版の最新巻と、次の巻の発売日が並ぶ" width="390" height="844" loading="lazy"></figure>
+        <div class="work-text">
+          <p class="kind">スマホアプリ</p>
+          <h3>Mybook検索</h3>
+          <p>電子書籍を約2200冊持っている友人のための本棚アプリです。作品名で探すと、漫画版と小説版それぞれの最新巻と次の巻の発売日が一度に出ます。持っている巻は、電子書籍ストアの本棚の文字を貼り付けるだけで取り込めます。</p>
+          <details>
+            <summary>工夫したところ</summary>
+            <ul>
+              <li>2200冊を貼り付けても止まらないよう、本棚にはすぐ並べ、細かい情報は裏で少しずつ埋めます。</li>
+              <li>予定していた窓口が使えなかったため、国立国会図書館の公開データに切り替えて完成させました。</li>
+              <li>記録はスマホの中だけに置き、外には送りません。62通りの自動の点検で、直すたびに全体を確かめています。</li>
+            </ul>
+          </details>
+          <dl class="facts">
+            <div><dt>作った期間</dt><dd>3日（公開後も使いながら改良）</dd></div>
+            <div><dt>使ったもの</dt><dd>HTML・CSS・JavaScript、国立国会図書館サーチ、Google Books、GitHub Pages</dd></div>
+          </dl>
+          <p><a class="text-link" href="https://syao02111.github.io/mybook-kensaku/" target="_blank" rel="noopener">Mybook検索を開く</a></p>
+        </div>
+      </article>
+
+      <article class="work">
+        <figure class="phone"><img src="images/ajicho-search.jpg" alt="味帖で「どりあ」と探した画面。2つのお店と、ミラノ風ドリアに赤いハートと星5つが出ている" width="390" height="844" loading="lazy"></figure>
+        <div class="work-text">
+          <p class="kind">スマホアプリ</p>
+          <h3>味帖 AJICHO</h3>
+          <p>友人夫婦のための、お店と料理の記録アプリです。店名か料理名を入れると、その料理が「好き」か「苦手」かと星の数がすぐ出ます。夫婦それぞれのiPhoneで同じ記録を見られます。</p>
+          <details>
+            <summary>工夫したところ</summary>
+            <ul>
+              <li>記録はログインした夫婦2人しか読み書きできない決まりにしました。</li>
+              <li>お店の中の弱い電波でも、保存を押して画面が止まらない作りです。</li>
+              <li>店名から住所と電話番号を自動で入れ、「どりあ」でも「ドリア」が見つかるようにしました。</li>
+              <li>使い始めてから出た「食べた日が分からない時がある」という声を受けて、「大体夏くらい」と書ける欄を足しました。</li>
+            </ul>
+          </details>
+          <dl class="facts">
+            <div><dt>担当</dt><dd>聞き取り、設計、制作、公開、初心者向けの手順書</dd></div>
+            <div><dt>使ったもの</dt><dd>TypeScript、Preact、Firebase、OpenStreetMap</dd></div>
+          </dl>
+          <p class="note">2人だけが使うアプリのため、触れる見本は公開していません。画面は見本の記録で撮ったものです。</p>
+        </div>
+      </article>
+
+      <article class="work">
+        <figure class="square"><img src="images/obs-counter.webp" alt="OBS用の目標カウンターの商品画像。お年玉チャレンジ1,450円/2,027円などのカウンターが並ぶ" width="800" height="800" loading="lazy"></figure>
+        <div class="work-text">
+          <p class="kind">配信者向けツール（販売中）</p>
+          <h3>OBS配信ツール</h3>
+          <p>配信ソフトOBSにURLを貼るだけで使える、目標カウンター、配信ビンゴ、おみくじ、お題スロット、年越しカウントダウン、エンドロールです。BOOTHで無料版と有料版を出しています。</p>
+          <dl class="facts">
+            <div><dt>使ったもの</dt><dd>HTML・CSS・JavaScript（追加のソフトは不要）</dd></div>
+          </dl>
+          <p><a class="text-link" href="https://syao0211.booth.pm/" target="_blank" rel="noopener">BOOTHのショップを見る</a></p>
+        </div>
+      </article>
+    </div>
   </section>
 
-  <section class="can">
-    <h2>お手伝いできること</h2>
-    <ul class="can-list">
-      <li><b>スマホで使える小さなアプリ</b><span>記録帳、予約や在庫のメモ、計算、チェックリストなど。ホーム画面に置いて使えます。</span></li>
-      <li><b>調べ物を自動にするページ</b><span>公開されているデータを集めて、知りたいことだけを一覧にします。</span></li>
-      <li><b>お店や活動の紹介ページ</b><span>1枚で分かるページを作って、ネットに公開するところまで行います。</span></li>
-      <li><b>今あるページの手直し</b><span>読みにくい、スマホで崩れる、といった所を直します。</span></li>
+  <section id="services" class="services">
+    <div class="sec-head">
+      <h2>できること</h2>
+      <p>料金はココナラに出している価格です。内容が決まっていなくても、まずはご相談ください。</p>
+    </div>
+    <ul class="svc">
+      <li>
+        <h3>Excelの関数エラーを直す</h3>
+        <p>「#N/A が出る」「数字が合わない」など、1か所からお直しします。</p>
+        <p class="price"><span class="num">1,000</span>円から</p>
+        <a class="text-link" href="https://coconala.com/services/4526151" target="_blank" rel="noopener">ココナラで見る</a>
+      </li>
+      <li>
+        <h3>管理表・請求書シートを作る</h3>
+        <p>入力するだけで集計される表を、使う人に合わせて作ります。</p>
+        <p class="price"><span class="num">5,000</span>円から</p>
+        <a class="text-link" href="https://coconala.com/services/4525021" target="_blank" rel="noopener">ココナラで見る</a>
+      </li>
+      <li>
+        <h3>データ整理・リスト作り</h3>
+        <p>バラバラの表をそろえる、調べてリストにする、などを行います。</p>
+        <p class="price"><span class="num">3,000</span>円から</p>
+        <a class="text-link" href="https://coconala.com/services/4525019" target="_blank" rel="noopener">ココナラで見る</a>
+      </li>
+      <li>
+        <h3>作業を自動にする</h3>
+        <p>毎回の手作業を、関数・マクロ・小さなウェブツールで自動にします。</p>
+        <p class="price"><span class="num">6,000</span>円から</p>
+        <a class="text-link" href="https://coconala.com/services/4522130" target="_blank" rel="noopener">ココナラで見る</a>
+      </li>
     </ul>
   </section>
 
   <section class="flow">
-    <h2>進め方</h2>
-    <ol>
-      <li><b>困りごとを聞く</b><span>何に困っていて、誰が使うのかを、メッセージで教えてください。専門の言葉は要りません。</span></li>
-      <li><b>形を決める</b><span>画面の様子と、できること・できないことを短くまとめてお見せします。</span></li>
-      <li><b>作る</b><span>AI（Claude）を使って作るので、小さな物なら早く形になります。途中の画面もお見せします。</span></li>
-      <li><b>公開する</b><span>スマホで開けるアドレスをお渡しします。置き場は無料のものを選べます。</span></li>
-      <li><b>使ってみて直す</b><span>実際に使ってみて気になった所を直します。</span></li>
+    <div class="sec-head">
+      <h2>進め方</h2>
+    </div>
+    <ol class="steps">
+      <li><b>困りごとを聞く</b><span>何に困っていて、誰が使うのかをメッセージで教えてください。専門の言葉は要りません。今の表やファイルがあれば見せてください。</span></li>
+      <li><b>形と料金を決める</b><span>できること・できないこと、納期、料金を短くまとめてお見せします。</span></li>
+      <li><b>作る</b><span>AI（Claude）も使って作るので、小さなものなら早く形になります。途中の画面もお見せします。</span></li>
+      <li><b>使ってみて直す</b><span>実際に使って気になった所を直してから、納品です。使い方のメモもお付けします。</span></li>
     </ol>
   </section>
 
-  <section class="contact">
-    <h2>ご相談</h2>
-    <p>クラウドワークス、またはココナラのメッセージからご連絡ください。「こんな物は作れる？」という段階のご相談でも大丈夫です。</p>
+  <section id="profile" class="profile">
+    <div class="sec-head">
+      <h2>経歴</h2>
+    </div>
+    <ol class="career">
+      <li><span class="when">2015年〜2023年</span><span class="what">製造業の正社員（約8年）。業務の一部として、Excelでの集計やデータ入力を担当。</span></li>
+      <li><span class="when">2025年〜2026年</span><span class="what">携帯ショップで販売・接客。端末の販売数は店舗で毎回1位、月の目標を1週間で達成。</span></li>
+      <li><span class="when">現在</span><span class="what">らくらく堂として、Excelの管理表づくり・データ整理・小さなツールの制作を請け負う。</span></li>
+    </ol>
+    <p class="license"><b>資格</b>コンピューター利用技術検定3級、ガス溶接、普通自動車免許</p>
+  </section>
+
+  <section id="order" class="order">
+    <div class="sec-head">
+      <h2>ご依頼・ご相談</h2>
+      <p>やりとりとお支払いは、下のサイトのメッセージと仮払いで行います。お使いのサイトからご連絡ください。返信は原則48時間以内、たいていはもっと早くお返事します。</p>
+    </div>
+    <ul class="doors">
+      <li>
+        <a href="https://coconala.com/users/6414858" target="_blank" rel="noopener">
+          <span class="door-name">ココナラ</span>
+          <span class="door-desc">関数エラー1か所1,000円のお試しから。出品中のサービスを見て、そのまま相談できます。</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://crowdworks.jp/public/employees/5618149" target="_blank" rel="noopener">
+          <span class="door-name">クラウドワークス</span>
+          <span class="door-desc">プロフィールから「スカウト」「相談」でご連絡ください。</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.lancers.jp/profile/rakurakudou0211" target="_blank" rel="noopener">
+          <span class="door-name">ランサーズ</span>
+          <span class="door-desc">Excelの関数エラー修正のパッケージを出しています。プロフィールからご相談も。</span>
+        </a>
+      </li>
+    </ul>
   </section>
 </main>
 
 <footer>
-  <p>Mybook検索の本の情報：国立国会図書館サーチ（CC BY 4.0）、出版情報登録センター（JPRO）。表紙：Google Books。<br>味帖の住所検索：© OpenStreetMap contributors。</p>
+  <p>らくらく堂｜業務効率化・自動化</p>
+  <p class="credit">Mybook検索の本の情報：国立国会図書館サーチ（CC BY 4.0）、出版情報登録センター（JPRO）。表紙：Google Books。味帖の住所検索：© OpenStreetMap contributors。</p>
 </footer>
+
+<script>
+(function () {
+  var TABLE = [10, 11, 12, 14, 16, 18, 20];
+  var input = document.getElementById('hire');
+  var out = {
+    len: document.getElementById('o-len'), days: document.getElementById('o-days'),
+    next: document.getElementById('o-next'), nextDays: document.getElementById('o-nextdays')
+  };
+  function addMonths(d, m) {
+    var r = new Date(d.getFullYear(), d.getMonth() + m, d.getDate());
+    if (r.getDate() !== d.getDate()) r.setDate(0);
+    return r;
+  }
+  function monthsBetween(a, b) {
+    var m = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
+    if (b.getDate() < a.getDate()) m--;
+    return m;
+  }
+  function fmt(d) { return d.getFullYear() + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + ('0' + d.getDate()).slice(-2); }
+  function calc() {
+    var v = input.value;
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    if (!v) { out.len.textContent = out.days.textContent = out.next.textContent = out.nextDays.textContent = '-'; return; }
+    var p = v.split('-'), hire = new Date(+p[0], +p[1] - 1, +p[2]);
+    if (hire > today) { out.len.textContent = 'まだ入社前'; out.days.textContent = '0日'; }
+    var m = Math.max(0, monthsBetween(hire, today));
+    if (hire <= today) out.len.textContent = Math.floor(m / 12) + '年' + (m % 12) + 'か月';
+    var first = addMonths(hire, 6);
+    var n = today < first ? 0 : Math.floor(monthsBetween(first, today) / 12) + 1;
+    if (hire <= today) out.days.textContent = n === 0 ? '未付与' : TABLE[Math.min(n, 7) - 1] + '日';
+    out.next.textContent = fmt(addMonths(hire, 6 + 12 * n));
+    out.nextDays.textContent = TABLE[Math.min(n + 1, 7) - 1] + '日';
+  }
+  input.addEventListener('input', calc);
+  calc();
+})();
+</script>
 </body>
 </html>
