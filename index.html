@@ -63,7 +63,7 @@
 
   <dl class="facts-bar">
     <div><dt>得意なこと</dt><dd>Excel・スプレッドシート・GAS</dd></div>
-    <div><dt>作品</dt><dd>6点（下で触れます）</dd></div>
+    <div><dt>作品</dt><dd>9点（下で触れます）</dd></div>
     <div><dt>お返事</dt><dd>原則48時間以内</dd></div>
     <div><dt>ご依頼</dt><dd>ココナラ・クラウドワークス・ランサーズ</dd></div>
   </dl>
@@ -73,7 +73,7 @@
   <section id="works" class="works">
     <div class="sec-head">
       <h2>作品</h2>
-      <p>Excelの見本、公開中のウェブツール、知人のために作ったアプリ、販売中の配信ツールです。</p>
+      <p>Excelの見本（管理表・リスト作成・エラー修正・データ整理・転記）、公開中のウェブツール、知人のために作ったアプリ、販売中の配信ツールです。</p>
     </div>
 
     <div class="filters" role="group" aria-label="作品の種類で絞り込む">
@@ -136,6 +136,7 @@
             <div><dt>形式</dt><dd>Excel（.xlsx）／Googleスプレッドシート</dd></div>
             <div><dt>載せた項目</dt><dd>会社名、業種、住所、電話番号、ホームページ、Google評価、口コミ数、備考</dd></div>
           </dl>
+          <a class="more" href="samples/sales-list-sample.xlsx" download>見本のExcelを開く<span class="ext" aria-hidden="true"></span></a>
           </div>
         </div>
         <div class="table-wrap" role="region" aria-label="営業リストの一部" tabindex="0">
@@ -152,6 +153,75 @@
         </div>
       </article>
 
+
+      <article class="work feature" data-kind="excel">
+        <div class="work-text">
+          <div class="wt-a">
+          <p class="kind">Excel修正</p>
+          <h3>売上表のエラー修正<span class="sub">見本</span></h3>
+          <p>#N/A・#DIV/0!が並び、合計の範囲も2行ずれていた売上表を直した例です。直した場所と原因を「修正メモ」にまとめて、修正前のシートと一緒にお渡しします。</p>
+          </div>
+          <div class="wt-b">
+          <ul class="points"><li>マスタにない商品コードはエラーを出さず、チェック欄に「マスタ未登録」と赤で表示。</li><li>前月が0のときは割り算をせず「-」を表示。</li><li>合計の範囲漏れを直し、表全体を集計。</li></ul>
+          <dl class="spec"><div><dt>中身</dt><dd>修正前・修正後・商品マスタ・修正メモの4シート</dd></div><div><dt>使った関数</dt><dd>VLOOKUP、IFERROR、IF、SUM、条件付き書式</dd></div></dl>
+          <a class="more" href="samples/excel-fix-sample.xlsx" download>見本のExcelを開く<span class="ext" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <div class="table-wrap" role="region" aria-label="売上表のエラー修正の一部" tabindex="0">
+          <table class="xl">
+            <caption>「修正後」シートの一部<span>架空データ</span></caption>
+            <thead><tr><th>コード</th><th>商品名</th><th>金額</th><th>前月比</th><th>チェック</th></tr></thead>
+            <tbody><tr><td>A-101</td><td>コピー用紙</td><td>4,500</td><td>111%</td><td></td></tr><tr><td>B-201</td><td>クリアファイル</td><td>3,200</td><td>-</td><td></td></tr><tr><td>B-999</td><td></td><td>0</td><td>125%</td><td class="warn">マスタ未登録</td></tr><tr><td>A-103</td><td></td><td>0</td><td>120%</td><td class="warn">マスタ未登録</td></tr><tr><td>合計</td><td></td><td class="em">18,500</td><td></td><td></td></tr></tbody>
+          </table>
+          <p class="table-note">修正前は同じ表の合計が #N/A になっていました。</p>
+        </div>
+      </article>
+
+      <article class="work feature" data-kind="excel">
+        <div class="work-text">
+          <div class="wt-a">
+          <p class="kind">データ整理</p>
+          <h3>顧客リストの表記ゆれ・重複の整理<span class="sub">見本</span></h3>
+          <p>「(株)」「㈱」「株式会社」、全角と半角、電話番号の書き方がばらばらで、同じ会社が2回ずつ入っていた顧客リストを整えた例です。</p>
+          </div>
+          <div class="wt-b">
+          <ul class="points"><li>最初に整理のルールを決めて確認してもらい、全件をその通りにそろえます。</li><li>同じ会社は1行にまとめ、空いている項目はもう片方から補います。</li><li>迷う行は消さずに黄色で「要確認」と残します。</li></ul>
+          <dl class="spec"><div><dt>中身</dt><dd>整理前・整理後・作業ルールの3シート</dd></div><div><dt>結果</dt><dd>8件 → 5件（重複3件を統合、要確認1件）</dd></div></dl>
+          <a class="more" href="samples/data-cleanup-sample.xlsx" download>見本のExcelを開く<span class="ext" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <div class="table-wrap" role="region" aria-label="顧客リストの表記ゆれ・重複の整理の一部" tabindex="0">
+          <table class="xl">
+            <caption>「整理後」シートの一部<span>架空データ</span></caption>
+            <thead><tr><th>会社名</th><th>法人格</th><th>電話</th><th>備考</th></tr></thead>
+            <tbody><tr><td>さくら商事</td><td>株式会社</td><td>090-1234-5678</td><td>2件を統合</td></tr><tr><td>あおば</td><td>有限会社</td><td>025-555-1234</td><td>2件を統合</td></tr><tr><td>ひかり運送</td><td>株式会社</td><td>080-9876-5432</td><td class="warn">番地なし・要確認</td></tr><tr><td>つばめ</td><td>株式会社</td><td>0255-11-2233</td><td>2件を統合</td></tr></tbody>
+          </table>
+          <p class="table-note">整理前は「株式会社　さくら商事」「(株)さくら商事」のように別の会社として入っていました。</p>
+        </div>
+      </article>
+
+      <article class="work feature" data-kind="excel">
+        <div class="work-text">
+          <div class="wt-a">
+          <p class="kind">転記・照合</p>
+          <h3>送金明細と請求書のExcel転記<span class="sub">見本</span></h3>
+          <p>PDFや紙の送金明細・請求書を1行ずつExcelに入れ、書類ごとの合計を原本と照らし合わせた例です。読めない金額は推測で埋めず、「要確認リスト」にしてお渡しします。</p>
+          </div>
+          <div class="wt-b">
+          <ul class="points"><li>日付・取引先・摘要・金額を指定の形に入力。</li><li>書類ごとに合計を計算し、原本の合計と一致するかを自動で表示。</li><li>マイナス表記（△）なども数値に直して検算。</li></ul>
+          <dl class="spec"><div><dt>中身</dt><dd>転記結果・要確認リストの2シート</dd></div><div><dt>お預かりした資料</dt><dd>作業以外に使わず、納品後に削除します</dd></div></dl>
+          <a class="more" href="samples/transcription-sample.xlsx" download>見本のExcelを開く<span class="ext" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <div class="table-wrap" role="region" aria-label="送金明細と請求書のExcel転記の一部" tabindex="0">
+          <table class="xl">
+            <caption>「転記結果」シートの一部<span>架空データ</span></caption>
+            <thead><tr><th>書類</th><th>摘要</th><th>金額</th><th>原本の合計</th><th>状態</th></tr></thead>
+            <tbody><tr><td>明細1</td><td>11月分 家賃 101号</td><td>65,000</td><td></td><td></td></tr><tr><td>明細1</td><td>11月分 家賃 102号</td><td>63,000</td><td></td><td></td></tr><tr><td>明細1</td><td>管理手数料</td><td>-6,400</td><td>121,600</td><td class="em">一致</td></tr><tr><td>請求書2</td><td>共用部清掃 11月</td><td>16,500</td><td>16,500</td><td class="em">一致</td></tr><tr><td>請求書3</td><td>給湯器修理</td><td></td><td></td><td class="warn">要確認</td></tr></tbody>
+          </table>
+          <p class="table-note">請求書3は金額の印字がかすれていたため、空欄のまま要確認リストに載せています。</p>
+        </div>
+      </article>
       <div class="work-grid">
         <article class="work card" data-kind="web">
           <div class="stage"><figure class="phone"><img src="images/calc-furusato.webp" alt="ふるさと納税の上限額を計算する画面。年収500万円・独身を選ぶと、上限の目安61,000円が大きく出ている" width="390" height="844" loading="lazy"></figure></div>
