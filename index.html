@@ -4,454 +4,332 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>らくらく堂｜業務効率化・自動化のポートフォリオ</title>
-<meta name="description" content="Excelの関数・管理表づくり、データ整理やリスト作成、スマホで使える小さなツールの制作を請け負う「らくらく堂」の作品集です。ご依頼はココナラ・クラウドワークス・ランサーズから。">
+<meta name="description" content="Excelの関数・管理表づくり、データ整理やリスト作成、スマホで使える小さなツールの制作を請け負う「らくらく堂」の作品集です。Excelの見本はこのページで触れます。ご依頼はココナラ・クラウドワークス・ランサーズから。">
 <meta property="og:title" content="らくらく堂｜業務効率化・自動化のポートフォリオ">
-<meta property="og:description" content="手作業の「めんどう」を、仕組みで片づけます。Excel・データ整理・小さなツールの作品集。">
+<meta property="og:description" content="手作業の「めんどう」を、仕組みで片づけます。Excel・データ整理・小さなツールの、触れる作品集。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://syao02111.github.io/images/og.png">
+<meta property="og:image" content="https://syao02111.github.io/images/og.png?v=6">
 <meta property="og:url" content="https://syao02111.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121730">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="only light">
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
 <nav class="bar" aria-label="ページ内の移動">
-  <a class="brand" href="#top"><img src="images/logo.png" alt="" width="34" height="34"><span>らくらく堂</span></a>
-  <div class="bar-links">
-    <a href="#works">作品</a>
-    <a href="#services">できること</a>
+  <a class="brand" href="#top"><img src="images/logo.png" alt="" width="32" height="32">らくらく堂</a>
+  <div class="links">
+    <a href="#works">見本</a>
+    <a href="#apps">アプリ</a>
+    <a href="#price">料金</a>
     <a href="#profile">経歴</a>
-    <a class="bar-cta" href="#order">依頼する</a>
+    <a class="cta" href="#order">依頼する</a>
   </div>
 </nav>
 
-<header class="top" id="top">
-
-  <div class="hero">
-    <div class="hero-text">
-      <p class="who">らくらく堂<span class="who-sep" aria-hidden="true"></span>業務効率化・自動化</p>
-      <h1><span class="ph">手作業の</span><span class="ph">「めんどう」を、</span><span class="ph">仕組みで片づけます。</span></h1>
-      <p class="lead">Excelの関数や管理表づくり、データの整理とリスト作り、スマホで使える小さなツールの制作を、ひとりで丁寧に請け負っています。このページの作品は、どれも実際に動くものです。</p>
-      <p class="hero-links">
-        <a class="btn gold" href="#order">相談の窓口を見る</a>
-        <a class="btn line" href="#works">作品を見る</a>
-      </p>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-head">
+      <h1><span>手作業の「めんどう」を、</span><span>仕組みで片づけます。</span></h1>
+      <div class="hero-side">
+        <p>Excelの修正と管理表づくり、データの整理、小さなツールの制作を請け負う「らくらく堂」です。Excelの見本はぜんぶ、このページで触れます。</p>
+        <p class="hero-links"><a class="btn" href="#order">依頼の窓口を見る</a><a class="plain" href="#works">見本に触る</a></p>
+      </div>
     </div>
 
-    <figure class="ledger" aria-labelledby="ledger-cap">
-      <div class="ledger-head">
-        <span class="ledger-title">有給休暇の計算</span>
-        <span class="ledger-fx"><i>fx</i> =付与日数(入社日, 今日)</span>
-      </div>
-      <div class="ledger-body" role="group" aria-label="入社日を入れると有給の日数が出ます">
-        <label class="row input" for="hire"><span class="k">入社日</span><input id="hire" type="date" value="2022-04-01"></label>
-        <div class="row"><span class="k">勤続</span><span class="v" id="o-len">-</span></div>
-        <div class="row hero-row"><span class="k">今の付与日数</span><span class="v big"><b id="o-days">-</b><small id="o-unit">日</small></span></div>
-        <div class="row"><span class="k">次の付与日</span><span class="v" id="o-next">-</span></div>
-        <div class="row"><span class="k">次の付与日数</span><span class="v" id="o-nextdays">-</span></div>
-      </div>
-      <figcaption id="ledger-cap">入社日を変えてみてください。下の「有給休暇管理シート」と同じ計算を、このページで動かしています（労働基準法の基本ルール、出勤率8割以上の場合）。</figcaption>
-    </figure>
+    <div class="board" id="board" data-state="mess" role="img" aria-label="書き方がばらばらで重複もある顧客リスト8件が、5件の整った表に片づく様子">
+      <div class="heads" id="board-heads"></div>
+      <p class="board-sum" id="board-sum"><b>8件が、5件に。</b><span>同じ会社を1行にまとめ、書き方をそろえました。番地が抜けた1件は、勝手に消さず「要確認」と残します。</span></p>
+    </div>
+    <div class="board-foot">
+      <button class="btn" type="button" id="board-btn">片づける</button>
+      <p>架空の顧客リストです。すぐ下で、自分の表でも試せます。</p>
+    </div>
   </div>
-
-  <dl class="facts-bar">
-    <div><dt>得意なこと</dt><dd>Excel・スプレッドシート・GAS</dd></div>
-    <div><dt>作品</dt><dd>9点（下で触れます）</dd></div>
-    <div><dt>お返事</dt><dd>原則48時間以内</dd></div>
-    <div><dt>ご依頼</dt><dd>ココナラ・クラウドワークス・ランサーズ</dd></div>
-  </dl>
 </header>
 
 <main>
-  <section id="works" class="works">
-    <div class="sec-head">
-      <h2>作品</h2>
-      <p>Excelの見本（管理表・リスト作成・エラー修正・データ整理・転記）、公開中のウェブツール、知人のために作ったアプリ、販売中の配信ツールです。</p>
-    </div>
+<div id="works">
 
-    <div class="filters" role="group" aria-label="作品の種類で絞り込む">
-      <button type="button" class="chip" aria-pressed="true" data-f="all">すべて</button>
-      <button type="button" class="chip" aria-pressed="false" data-f="excel">Excel・データ</button>
-      <button type="button" class="chip" aria-pressed="false" data-f="web">ウェブツール</button>
-      <button type="button" class="chip" aria-pressed="false" data-f="app">スマホアプリ</button>
-      <button type="button" class="chip" aria-pressed="false" data-f="stream">配信ツール</button>
-    </div>
-
-    <div class="work-list">
-      <article class="work feature" data-kind="excel">
-        <div class="work-text">
-          <div class="wt-a">
-          <p class="kind">Excel・管理表</p>
-          <h3>有給休暇管理シート<span class="sub">見本</span></h3>
-          <p>入社日と有給を取った日を入れるだけで、一人ひとりの付与日数・残り・消える日数・次に付与される日が出る管理表です。「有給の残りを手で数えている」状態をなくすために作りました。</p>
-          </div>
-          <div class="wt-b">
-          <ul class="points">
-            <li>入力するのは黄色のセルだけ。約400人分まで入ります。</li>
-            <li>出勤率8割未満の年は付与しない、2年たった分は消える、などの決まりを関数で組んでいます。</li>
-            <li>年5日の取得が足りない人は、一覧で赤く表示されます。</li>
-          </ul>
-          <dl class="spec">
-            <div><dt>形式</dt><dd>Excel（.xlsx）。Googleスプレッドシートにも移せます</dd></div>
-            <div><dt>中身</dt><dd>使い方・一覧・設定・従業員・取得記録・計算の6シート</dd></div>
-          </dl>
-          </div>
+  <section class="work" id="try">
+    <div class="wrap">
+      <div class="head">
+        <h2>自分の表で試す</h2>
+        <div>
+          <p>Excelやスプレッドシートの表をコピーして、「片づける前」の欄に貼ってください。会社名・電話・住所の書き方をそろえ、同じ会社を1行にまとめます。</p>
+          <p class="quiet">計算はこの画面の中だけで行い、貼った内容はどこにも送りません。</p>
         </div>
-        <div class="table-wrap" role="region" aria-label="有給休暇管理シートの一覧シートの一部" tabindex="0">
-          <table class="xl">
-            <caption>「一覧」シートの一部<span>氏名は架空、基準日 2026年12月11日</span></caption>
-            <thead><tr><th>番号</th><th>氏名</th><th>入社日</th><th>今回の付与</th><th>繰越</th><th>取得</th><th>残り</th><th>次回付与日</th></tr></thead>
-            <tbody>
-              <tr><td>E001</td><td>加藤 彩</td><td>2023/12/23</td><td>12</td><td>11</td><td>3</td><td class="em">20</td><td>2027/06/23</td></tr>
-              <tr><td>E002</td><td>松本 翔太</td><td>2022/06/30</td><td>14</td><td>12</td><td>3.5</td><td class="em">22.5</td><td>2026/12/30</td></tr>
-              <tr><td>E004</td><td>松本 蓮</td><td>2026/07/01</td><td>未付与</td><td>0</td><td>0</td><td class="em">0</td><td>2027/01/01</td></tr>
-              <tr><td>E006</td><td>中村 彩</td><td>2018/08/08</td><td class="warn">0</td><td>20</td><td>5.5</td><td class="em">14.5</td><td>2027/02/08</td></tr>
-              <tr><td>E008</td><td>高橋 結衣</td><td>2016/12/27</td><td>20</td><td>20</td><td>2</td><td class="em">38</td><td>2027/06/27</td></tr>
-            </tbody>
-          </table>
-          <p class="table-note">E006 は直近1年の出勤率が75%のため、今回の付与は0日になっています。</p>
+      </div>
+      <div class="try">
+        <div class="pane">
+          <div class="pane-top"><label for="try-in">片づける前</label><span><button type="button" class="mini" id="try-clear">空にする</button><button type="button" class="mini" id="try-reset">見本に戻す</button></span></div>
+          <textarea id="try-in" spellcheck="false" autocomplete="off" wrap="off"></textarea>
         </div>
-      </article>
-
-      <article class="work feature" data-kind="excel">
-        <div class="work-text">
-          <div class="wt-a">
-          <p class="kind">データ収集・リスト作成</p>
-          <h3>営業リスト<span class="sub">見本：上越市の工務店</span></h3>
-          <p>Googleマップで「上越市 工務店」を調べ、会社名・業種・住所・電話番号・ホームページ・評価と口コミ数を、1件ずつ確かめてまとめたリストです。</p>
-          </div>
-          <div class="wt-b">
-          <ul class="points">
-            <li>重複を除いて12件。調べた条件と日付を別シートに残しています。</li>
-            <li>ホームページが無い会社は備考に書き、営業の優先候補が分かるようにしました。</li>
-          </ul>
-          <dl class="spec">
-            <div><dt>形式</dt><dd>Excel（.xlsx）／Googleスプレッドシート</dd></div>
-            <div><dt>載せた項目</dt><dd>会社名、業種、住所、電話番号、ホームページ、Google評価、口コミ数、備考</dd></div>
-          </dl>
-          <a class="more" href="samples/sales-list-sample.xlsx" download>見本のExcelを開く<span class="ext" aria-hidden="true"></span></a>
-          </div>
+        <div class="pane after">
+          <div class="pane-top"><b>片づけた後</b><span><button type="button" class="mini" id="try-copy">結果をコピー</button></span></div>
+          <div class="scroll" id="try-out" tabindex="0" role="region" aria-label="片づけた後の表"></div>
+          <p class="pane-stat" id="try-stat" aria-live="polite"></p>
         </div>
-        <div class="table-wrap" role="region" aria-label="営業リストの一部" tabindex="0">
-          <table class="xl">
-            <caption>「リスト」シートの一部<span>取得日 2026年11月27日</span></caption>
-            <thead><tr><th>No</th><th>会社名</th><th>電話番号</th><th>ホームページ</th><th>備考</th></tr></thead>
-            <tbody>
-              <tr><td>3</td><td>START HOME 有限会社星野材木店</td><td>025-523-3303</td><td>あり</td><td></td></tr>
-              <tr><td>5</td><td>Wood Village（横尾建設工業株式会社）</td><td>025-522-4500</td><td>あり</td><td></td></tr>
-              <tr><td>9</td><td>クレバリーホーム 上越店</td><td>025-512-9834</td><td>あり</td><td></td></tr>
-              <tr><td>11</td><td>小林工務店</td><td>025-524-7265</td><td>なし</td><td class="em">HPなし・優先候補</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </article>
-
-
-      <article class="work feature" data-kind="excel">
-        <div class="work-text">
-          <div class="wt-a">
-          <p class="kind">Excel修正</p>
-          <h3>売上表のエラー修正<span class="sub">見本</span></h3>
-          <p>#N/A・#DIV/0!が並び、合計の範囲も2行ずれていた売上表を直した例です。直した場所と原因を「修正メモ」にまとめて、修正前のシートと一緒にお渡しします。</p>
-          </div>
-          <div class="wt-b">
-          <ul class="points"><li>マスタにない商品コードはエラーを出さず、チェック欄に「マスタ未登録」と赤で表示。</li><li>前月が0のときは割り算をせず「-」を表示。</li><li>合計の範囲漏れを直し、表全体を集計。</li></ul>
-          <dl class="spec"><div><dt>中身</dt><dd>修正前・修正後・商品マスタ・修正メモの4シート</dd></div><div><dt>使った関数</dt><dd>VLOOKUP、IFERROR、IF、SUM、条件付き書式</dd></div></dl>
-          <a class="more" href="samples/excel-fix-sample.xlsx" download>見本のExcelを開く<span class="ext" aria-hidden="true"></span></a>
-          </div>
-        </div>
-        <div class="table-wrap" role="region" aria-label="売上表のエラー修正の一部" tabindex="0">
-          <table class="xl">
-            <caption>「修正後」シートの一部<span>架空データ</span></caption>
-            <thead><tr><th>コード</th><th>商品名</th><th>金額</th><th>前月比</th><th>チェック</th></tr></thead>
-            <tbody><tr><td>A-101</td><td>コピー用紙</td><td>4,500</td><td>111%</td><td></td></tr><tr><td>B-201</td><td>クリアファイル</td><td>3,200</td><td>-</td><td></td></tr><tr><td>B-999</td><td></td><td>0</td><td>125%</td><td class="warn">マスタ未登録</td></tr><tr><td>A-103</td><td></td><td>0</td><td>120%</td><td class="warn">マスタ未登録</td></tr><tr><td>合計</td><td></td><td class="em">18,500</td><td></td><td></td></tr></tbody>
-          </table>
-          <p class="table-note">修正前は同じ表の合計が #N/A になっていました。</p>
-        </div>
-      </article>
-
-      <article class="work feature" data-kind="excel">
-        <div class="work-text">
-          <div class="wt-a">
-          <p class="kind">データ整理</p>
-          <h3>顧客リストの表記ゆれ・重複の整理<span class="sub">見本</span></h3>
-          <p>「(株)」「㈱」「株式会社」、全角と半角、電話番号の書き方がばらばらで、同じ会社が2回ずつ入っていた顧客リストを整えた例です。</p>
-          </div>
-          <div class="wt-b">
-          <ul class="points"><li>最初に整理のルールを決めて確認してもらい、全件をその通りにそろえます。</li><li>同じ会社は1行にまとめ、空いている項目はもう片方から補います。</li><li>迷う行は消さずに黄色で「要確認」と残します。</li></ul>
-          <dl class="spec"><div><dt>中身</dt><dd>整理前・整理後・作業ルールの3シート</dd></div><div><dt>結果</dt><dd>8件 → 5件（重複3件を統合、要確認1件）</dd></div></dl>
-          <a class="more" href="samples/data-cleanup-sample.xlsx" download>見本のExcelを開く<span class="ext" aria-hidden="true"></span></a>
-          </div>
-        </div>
-        <div class="table-wrap" role="region" aria-label="顧客リストの表記ゆれ・重複の整理の一部" tabindex="0">
-          <table class="xl">
-            <caption>「整理後」シートの一部<span>架空データ</span></caption>
-            <thead><tr><th>会社名</th><th>法人格</th><th>電話</th><th>備考</th></tr></thead>
-            <tbody><tr><td>さくら商事</td><td>株式会社</td><td>090-1234-5678</td><td>2件を統合</td></tr><tr><td>あおば</td><td>有限会社</td><td>025-555-1234</td><td>2件を統合</td></tr><tr><td>ひかり運送</td><td>株式会社</td><td>080-9876-5432</td><td class="warn">番地なし・要確認</td></tr><tr><td>つばめ</td><td>株式会社</td><td>0255-11-2233</td><td>2件を統合</td></tr></tbody>
-          </table>
-          <p class="table-note">整理前は「株式会社　さくら商事」「(株)さくら商事」のように別の会社として入っていました。</p>
-        </div>
-      </article>
-
-      <article class="work feature" data-kind="excel">
-        <div class="work-text">
-          <div class="wt-a">
-          <p class="kind">転記・照合</p>
-          <h3>送金明細と請求書のExcel転記<span class="sub">見本</span></h3>
-          <p>PDFや紙の送金明細・請求書を1行ずつExcelに入れ、書類ごとの合計を原本と照らし合わせた例です。読めない金額は推測で埋めず、「要確認リスト」にしてお渡しします。</p>
-          </div>
-          <div class="wt-b">
-          <ul class="points"><li>日付・取引先・摘要・金額を指定の形に入力。</li><li>書類ごとに合計を計算し、原本の合計と一致するかを自動で表示。</li><li>マイナス表記（△）なども数値に直して検算。</li></ul>
-          <dl class="spec"><div><dt>中身</dt><dd>転記結果・要確認リストの2シート</dd></div><div><dt>お預かりした資料</dt><dd>作業以外に使わず、納品後に削除します</dd></div></dl>
-          <a class="more" href="samples/transcription-sample.xlsx" download>見本のExcelを開く<span class="ext" aria-hidden="true"></span></a>
-          </div>
-        </div>
-        <div class="table-wrap" role="region" aria-label="送金明細と請求書のExcel転記の一部" tabindex="0">
-          <table class="xl">
-            <caption>「転記結果」シートの一部<span>架空データ</span></caption>
-            <thead><tr><th>書類</th><th>摘要</th><th>金額</th><th>原本の合計</th><th>状態</th></tr></thead>
-            <tbody><tr><td>明細1</td><td>11月分 家賃 101号</td><td>65,000</td><td></td><td></td></tr><tr><td>明細1</td><td>11月分 家賃 102号</td><td>63,000</td><td></td><td></td></tr><tr><td>明細1</td><td>管理手数料</td><td>-6,400</td><td>121,600</td><td class="em">一致</td></tr><tr><td>請求書2</td><td>共用部清掃 11月</td><td>16,500</td><td>16,500</td><td class="em">一致</td></tr><tr><td>請求書3</td><td>給湯器修理</td><td></td><td></td><td class="warn">要確認</td></tr></tbody>
-          </table>
-          <p class="table-note">請求書3は金額の印字がかすれていたため、空欄のまま要確認リストに載せています。</p>
-        </div>
-      </article>
-      <div class="work-grid">
-        <article class="work card" data-kind="web">
-          <div class="stage"><figure class="phone"><img src="images/calc-furusato.webp" alt="ふるさと納税の上限額を計算する画面。年収500万円・独身を選ぶと、上限の目安61,000円が大きく出ている" width="390" height="844" loading="lazy"></figure></div>
-          <div class="work-text">
-            <p class="kind">ウェブツール・公開中</p>
-            <h3>らくらく堂の計算ツール</h3>
-            <p>ふるさと納税の上限額、医療費控除で戻るお金、副業の確定申告が要るかどうかを、登録なしで計算できるサイトです。入れた数字はブラウザの中だけで計算し、どこにも送りません。</p>
-            <dl class="spec">
-              <div><dt>使ったもの</dt><dd>HTML・CSS・JavaScript、Cloudflare Pages</dd></div>
-              <div><dt>かかる費用</dt><dd>0円（無料の公開場所）</dd></div>
-            </dl>
-            <a class="more" href="https://rakuraku-keisan.pages.dev/" target="_blank" rel="noopener">計算ツールを開く<span class="ext" aria-hidden="true"></span></a>
-          </div>
-        </article>
-
-        <article class="work card" data-kind="app">
-          <div class="stage"><figure class="phone"><img src="images/mybook-search.jpg" alt="Mybook検索で作品を探した画面。漫画版と小説版の最新巻と、次の巻の発売日が並ぶ" width="390" height="844" loading="lazy"></figure></div>
-          <div class="work-text">
-            <p class="kind">スマホアプリ</p>
-            <h3>Mybook検索</h3>
-            <p>電子書籍を約2200冊持っている友人のための本棚アプリです。作品名で探すと、漫画版と小説版それぞれの最新巻と次の巻の発売日が一度に出ます。</p>
-            <details>
-              <summary>工夫したところ</summary>
-              <ul class="points">
-                <li>2200冊を貼り付けても止まらないよう、本棚にはすぐ並べ、細かい情報は裏で少しずつ埋めます。</li>
-                <li>予定していた窓口が使えなかったため、国立国会図書館の公開データに切り替えて完成させました。</li>
-                <li>記録はスマホの中だけに置き、外には送りません。62通りの自動の点検で、直すたびに全体を確かめています。</li>
-              </ul>
-            </details>
-            <dl class="spec">
-              <div><dt>作った期間</dt><dd>3日（公開後も使いながら改良）</dd></div>
-              <div><dt>使ったもの</dt><dd>JavaScript、国立国会図書館サーチ、Google Books、GitHub Pages</dd></div>
-            </dl>
-            <a class="more" href="https://syao02111.github.io/mybook-kensaku/" target="_blank" rel="noopener">Mybook検索を開く<span class="ext" aria-hidden="true"></span></a>
-          </div>
-        </article>
-
-        <article class="work card" data-kind="app">
-          <div class="stage"><figure class="phone"><img src="images/ajicho-search.jpg" alt="味帖で「どりあ」と探した画面。2つのお店と、ミラノ風ドリアに赤いハートと星5つが出ている" width="390" height="844" loading="lazy"></figure></div>
-          <div class="work-text">
-            <p class="kind">スマホアプリ</p>
-            <h3>味帖 AJICHO</h3>
-            <p>友人夫婦のための、お店と料理の記録アプリです。店名か料理名を入れると、その料理が「好き」か「苦手」かと星の数がすぐ出ます。夫婦それぞれのiPhoneで同じ記録を見られます。</p>
-            <details>
-              <summary>工夫したところ</summary>
-              <ul class="points">
-                <li>記録はログインした夫婦2人しか読み書きできない決まりにしました。</li>
-                <li>お店の中の弱い電波でも、保存を押して画面が止まらない作りです。</li>
-                <li>店名から住所と電話番号を自動で入れ、「どりあ」でも「ドリア」が見つかるようにしました。</li>
-                <li>使い始めてから出た「食べた日が分からない時がある」という声を受けて、「大体夏くらい」と書ける欄を足しました。</li>
-              </ul>
-            </details>
-            <dl class="spec">
-              <div><dt>担当</dt><dd>聞き取り、設計、制作、公開、初心者向けの手順書</dd></div>
-              <div><dt>使ったもの</dt><dd>TypeScript、Preact、Firebase、OpenStreetMap</dd></div>
-            </dl>
-            <p class="note">2人だけが使うアプリのため、触れる見本は公開していません。画面は見本の記録で撮ったものです。</p>
-          </div>
-        </article>
-
-        <article class="work card" data-kind="stream">
-          <div class="stage square"><img src="images/obs-counter.webp" alt="OBS用の目標カウンターの商品画像。お年玉チャレンジ1,450円/2,027円などのカウンターが並ぶ" width="800" height="800" loading="lazy"></div>
-          <div class="work-text">
-            <p class="kind">配信者向けツール・販売中</p>
-            <h3>OBS配信ツール</h3>
-            <p>配信ソフトOBSにURLを貼るだけで使える、目標カウンター、配信ビンゴ、おみくじ、お題スロット、年越しカウントダウン、エンドロールです。BOOTHで無料版と有料版を出しています。</p>
-            <dl class="spec">
-              <div><dt>使ったもの</dt><dd>HTML・CSS・JavaScript（追加のソフトは不要）</dd></div>
-            </dl>
-            <a class="more" href="https://syao0211.booth.pm/" target="_blank" rel="noopener">BOOTHのショップを見る<span class="ext" aria-hidden="true"></span></a>
-          </div>
-        </article>
+      </div>
+      <div class="notes">
+        <p>実際のご依頼では、そろえる決まりを先に確認してもらってから全件に当てます。迷う行は消さず「要確認」と残してお返しします。</p>
+        <a class="file" href="samples/data-cleanup-sample.xlsx" download>データ整理の見本<small>Excel、整理前・整理後・作業ルール</small></a>
       </div>
     </div>
   </section>
 
-  <section id="services" class="services">
-    <div class="sec-head">
-      <h2>できること</h2>
-      <p>料金はココナラに出している価格です。内容が決まっていなくても、まずはご相談ください。</p>
+  <section class="work tint" id="fix">
+    <div class="wrap">
+      <div class="head">
+        <h2>壊れた売上表を直す</h2>
+        <div>
+          <p>#N/A と #DIV/0! が並び、合計の範囲も2行ずれていた表です。マスを押すと、中の数式と、おかしくなった原因が出ます。</p>
+        </div>
+      </div>
+      <div class="sheet">
+        <div class="sheet-top">
+          <div class="seg" role="group" aria-label="修正前と修正後の切り替え">
+            <button type="button" data-mode="before" aria-pressed="true">修正前</button><button type="button" data-mode="after" aria-pressed="false">修正後</button>
+          </div>
+          <p class="fx"><b id="fix-addr"></b><code id="fix-f"></code></p>
+        </div>
+        <p class="why" id="fix-why" aria-live="polite"></p>
+        <div class="scroll" tabindex="0" role="region" aria-label="売上表"><table class="cells" id="fix-table"></table></div>
+      </div>
+      <div class="notes">
+        <p>直した場所と原因を「修正メモ」にまとめ、修正前のシートも残したままお渡しします。数字は架空です。</p>
+        <a class="file" href="samples/excel-fix-sample.xlsx" download>エラー修正の見本<small>Excel、修正前・修正後・マスタ・修正メモ</small></a>
+      </div>
     </div>
-    <ul class="svc">
-      <li>
-        <h3>Excelの関数エラーを直す</h3>
-        <p>「#N/A が出る」「数字が合わない」など、1か所からお直しします。</p>
-        <p class="price"><span class="num">1,000</span><span class="yen">円から</span></p>
-        <a class="more" href="https://coconala.com/services/4526151" target="_blank" rel="noopener">ココナラで見る<span class="ext" aria-hidden="true"></span></a>
-      </li>
-      <li>
-        <h3>管理表・請求書シートを作る</h3>
-        <p>入力するだけで集計される表を、使う人に合わせて作ります。</p>
-        <p class="price"><span class="num">5,000</span><span class="yen">円から</span></p>
-        <a class="more" href="https://coconala.com/services/4525021" target="_blank" rel="noopener">ココナラで見る<span class="ext" aria-hidden="true"></span></a>
-      </li>
-      <li>
-        <h3>データ整理・リスト作り</h3>
-        <p>バラバラの表をそろえる、調べてリストにする、などを行います。</p>
-        <p class="price"><span class="num">3,000</span><span class="yen">円から</span></p>
-        <a class="more" href="https://coconala.com/services/4525019" target="_blank" rel="noopener">ココナラで見る<span class="ext" aria-hidden="true"></span></a>
-      </li>
-      <li>
-        <h3>作業を自動にする</h3>
-        <p>毎回の手作業を、関数・マクロ・小さなウェブツールで自動にします。</p>
-        <p class="price"><span class="num">6,000</span><span class="yen">円から</span></p>
-        <a class="more" href="https://coconala.com/services/4522130" target="_blank" rel="noopener">ココナラで見る<span class="ext" aria-hidden="true"></span></a>
-      </li>
-    </ul>
   </section>
 
-  <section class="flow">
-    <div class="sec-head">
-      <h2>進め方</h2>
-      <p>専門の言葉は要りません。今のファイルや画面があれば、それを見ながら進めます。</p>
+  <section class="work" id="leave">
+    <div class="wrap">
+      <div class="head">
+        <h2>有給の残りを数えない</h2>
+        <div>
+          <p>入社日と取った日を入れるだけで、付与日数・残り・消える日数が出る管理表です。約400人分まで入ります。入社日を変えて、中の計算を試してみてください。</p>
+        </div>
+      </div>
+      <div class="leave">
+        <div class="calc">
+          <label for="hire">入社日</label>
+          <input id="hire" type="date" value="2022-04-01">
+          <dl aria-live="polite">
+            <div class="big"><dt>今の付与日数</dt><dd id="o-days"></dd></div>
+            <div><dt>勤続</dt><dd id="o-len"></dd></div>
+            <div><dt>次の付与</dt><dd id="o-next"></dd></div>
+          </dl>
+        </div>
+        <figure class="steps-fig">
+          <ol class="stairs" id="stairs"></ol>
+          <figcaption>勤続年数ごとの付与日数。労働基準法の基本の決まりで、出勤率8割以上の場合です。</figcaption>
+        </figure>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-label="有給休暇管理シートの一覧">
+        <table class="grid">
+          <caption>管理表の「一覧」シートから（氏名は架空、基準日 2026年12月11日）</caption>
+          <thead><tr><th>氏名</th><th class="wide">入社日</th><th>今回の付与</th><th class="wide">繰越</th><th>取得</th><th>残り</th><th class="wide">次回付与日</th><th>メモ</th></tr></thead>
+          <tbody>
+            <tr><td>加藤 彩</td><td class="wide">2023/12/23</td><td>12</td><td class="wide">11</td><td>3</td><td class="ok">20</td><td class="wide">2027/06/23</td><td></td></tr>
+            <tr><td>松本 翔太</td><td class="wide">2022/06/30</td><td>14</td><td class="wide">12</td><td>3.5</td><td class="ok">22.5</td><td class="wide">2026/12/30</td><td></td></tr>
+            <tr><td>松本 蓮</td><td class="wide">2026/07/01</td><td>未付与</td><td class="wide">0</td><td>0</td><td class="ok">0</td><td class="wide">2027/01/01</td><td></td></tr>
+            <tr class="check"><td>中村 彩</td><td class="wide">2018/08/08</td><td>0</td><td class="wide">20</td><td>5.5</td><td class="ok">14.5</td><td class="wide">2027/02/08</td><td class="warn">出勤率75%のため付与なし</td></tr>
+            <tr><td>高橋 結衣</td><td class="wide">2016/12/27</td><td>20</td><td class="wide">20</td><td>2</td><td class="ok">38</td><td class="wide">2027/06/27</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notes">
+        <p>年5日の取得が足りない人は赤く出ます。Excelで作っていて、Googleスプレッドシートにも移せます。</p>
+      </div>
     </div>
-    <ol class="steps">
-      <li><b>困りごとを聞く</b><span>何に困っていて、誰が使うのかをメッセージで教えてください。</span></li>
-      <li><b>形と料金を決める</b><span>できること・できないこと、納期、料金を短くまとめてお見せします。</span></li>
-      <li><b>作る</b><span>AI（Claude）も使って作るので、小さなものなら早く形になります。途中の画面もお見せします。</span></li>
-      <li><b>使ってみて直す</b><span>実際に使って気になった所を直してから納品です。使い方のメモもお付けします。</span></li>
-    </ol>
   </section>
 
-  <section id="profile" class="profile">
-    <div class="sec-head">
-      <h2>経歴</h2>
+  <section class="work tint" id="transfer">
+    <div class="wrap">
+      <div class="head">
+        <h2>紙の明細をExcelに移す</h2>
+        <div>
+          <p>1行ずつ入れたあと、書類ごとの合計を原本と照らし合わせます。読めない金額は推測で埋めません。行を選ぶと、元の場所が分かります。</p>
+        </div>
+      </div>
+      <div class="transfer">
+        <div class="desk">
+          <div class="paper p1">
+            <h3>送金明細書<small>2026年11月30日　上越ハウス管理</small></h3>
+            <button type="button" data-k="1"><span>11月分 家賃 101号</span><span>65,000</span></button>
+            <button type="button" data-k="2"><span>11月分 家賃 102号</span><span>63,000</span></button>
+            <button type="button" data-k="3"><span>管理手数料</span><span>△6,400</span></button>
+            <p><span>お振込額</span><b>121,600円</b></p>
+          </div>
+          <div class="paper p2">
+            <h3>請求書<small>2026年12月3日　ながの設備</small></h3>
+            <button type="button" data-k="5"><span>給湯器修理</span><span class="smudge" aria-label="かすれて読めない金額">1<i></i>,<i></i>00円</span></button>
+          </div>
+        </div>
+        <div class="scroll" tabindex="0" role="region" aria-label="転記した表">
+          <table class="grid pickable">
+            <caption>「転記結果」シートから（架空データ）</caption>
+            <thead><tr><th class="wide">書類</th><th>摘要</th><th class="r">金額</th><th>原本との照合</th></tr></thead>
+            <tbody>
+              <tr data-k="1"><td class="wide">明細1</td><td>11月分 家賃 101号</td><td class="r">65,000</td><td></td></tr>
+              <tr data-k="2"><td class="wide">明細1</td><td>11月分 家賃 102号</td><td class="r">63,000</td><td></td></tr>
+              <tr data-k="3"><td class="wide">明細1</td><td>管理手数料</td><td class="r">-6,400</td><td class="ok">合計 121,600 で一致</td></tr>
+              <tr data-k="4"><td class="wide">請求書2</td><td>共用部清掃 11月</td><td class="r">16,500</td><td class="ok">合計 16,500 で一致</td></tr>
+              <tr data-k="5" class="check"><td class="wide">請求書3</td><td>給湯器修理</td><td class="r"></td><td class="warn">金額が読めない・要確認</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="notes">
+        <p>読めなかった所は「要確認リスト」にして一緒にお渡しします。お預かりした資料は作業以外に使わず、納品後に削除します。</p>
+        <a class="file" href="samples/transcription-sample.xlsx" download>転記の見本<small>Excel、転記結果・要確認リスト</small></a>
+      </div>
     </div>
-    <ol class="career">
-      <li><span class="when">2015年 — 2023年</span><span class="what">製造業の正社員（約8年）。業務の一部として、Excelでの集計やデータ入力を担当。</span></li>
-      <li><span class="when">2025年 — 2026年</span><span class="what">携帯ショップで販売・接客。端末の販売数は店舗で毎回1位、月の目標を1週間で達成。</span></li>
-      <li><span class="when">現在</span><span class="what">らくらく堂として、Excelの管理表づくり・データ整理・小さなツールの制作を請け負う。</span></li>
-    </ol>
-    <p class="license"><b>資格</b><span>コンピューター利用技術検定3級、ガス溶接、普通自動車免許</span></p>
   </section>
 
-  <section id="order" class="order">
-    <div class="order-in">
-      <div class="sec-head">
-        <h2>ご依頼・ご相談</h2>
-        <p>やりとりとお支払いは、下のサイトのメッセージと仮払いで行います。お使いのサイトからご連絡ください。返信は原則48時間以内、たいていはもっと早くお返事します。</p>
+  <section class="work" id="list">
+    <div class="wrap">
+      <div class="head">
+        <h2><span>営業先を調べて</span><span>リストにする</span></h2>
+        <div>
+          <p>Googleマップで「上越市 工務店」を調べ、1件ずつ確かめてまとめた12件のリストです。ホームページの無い会社には印を付け、声をかける順番を決めやすくしました。</p>
+        </div>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-label="営業リスト">
+        <table class="grid">
+          <caption>「リスト」シートから4件（2026年11月27日に取得）</caption>
+          <thead><tr><th>会社名</th><th>電話番号</th><th class="wide">ホームページ</th><th>備考</th></tr></thead>
+          <tbody>
+            <tr><td>START HOME 有限会社星野材木店</td><td>025-523-3303</td><td class="wide">あり</td><td></td></tr>
+            <tr><td>Wood Village（横尾建設工業株式会社）</td><td>025-522-4500</td><td class="wide">あり</td><td></td></tr>
+            <tr><td>クレバリーホーム 上越店</td><td>025-512-9834</td><td class="wide">あり</td><td></td></tr>
+            <tr><td>小林工務店</td><td>025-524-7265</td><td class="wide">なし</td><td class="ok">HPなし・優先候補</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notes">
+        <p>ほかに業種、住所、Googleの評価と口コミ数も載せています。調べた条件と日付は別シートに残します。</p>
+        <a class="file" href="samples/sales-list-sample.xlsx" download>営業リストの見本<small>Excel、12件と調べた条件</small></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+  <section class="apps" id="apps">
+    <div class="wrap">
+      <div class="head">
+        <h2>表で足りなければ、<br>道具を作る</h2>
+        <div><p>スマホで開くだけで使える、小さなアプリとツールです。どれも実際に使われているか、公開・販売しているものです。</p></div>
+      </div>
+      <div class="app-row">
+        <article class="app">
+          <div class="phone"><img src="images/mybook-search.jpg" alt="作品名で探すと、漫画版と小説版の最新巻と次の巻の発売日が並ぶ画面" width="390" height="844" loading="lazy"></div>
+          <div class="seg dark" role="group" aria-label="Mybook検索の画面">
+            <button type="button" aria-pressed="true" data-src="images/mybook-search.jpg" data-alt="作品名で探すと、漫画版と小説版の最新巻と次の巻の発売日が並ぶ画面">検索</button><button type="button" aria-pressed="false" data-src="images/mybook-shelf.jpg" data-alt="持っている本が並ぶ本棚の画面">本棚</button><button type="button" aria-pressed="false" data-src="images/mybook-work.jpg" data-alt="1つの作品の詳しい画面">作品</button>
+          </div>
+          <h3>Mybook検索</h3>
+          <p>電子書籍を約2200冊持つ友人のための本棚アプリです。最新巻と次の発売日が一度に分かります。使う予定だった本の検索サービスが使えないと分かり、国立国会図書館の公開データに切り替えて3日で形にしました。</p>
+          <a class="plain" href="https://syao02111.github.io/mybook-kensaku/" target="_blank" rel="noopener">Mybook検索を開く</a>
+        </article>
+        <article class="app">
+          <div class="phone"><img src="images/ajicho-search.jpg" alt="「どりあ」と探して、2つのお店の料理と好みの印が出ている画面" width="390" height="844" loading="lazy"></div>
+          <div class="seg dark" role="group" aria-label="味帖の画面">
+            <button type="button" aria-pressed="true" data-src="images/ajicho-search.jpg" data-alt="「どりあ」と探して、2つのお店の料理と好みの印が出ている画面">検索</button><button type="button" aria-pressed="false" data-src="images/ajicho-shop.jpg" data-alt="お店ごとの記録の画面">お店</button><button type="button" aria-pressed="false" data-src="images/ajicho-dish.jpg" data-alt="料理の記録の画面">料理</button>
+          </div>
+          <h3>味帖 AJICHO</h3>
+          <p>友人夫婦が2人で使う、お店と料理の記録アプリです。「前に食べて苦手だったのはどれ？」がすぐ分かります。「食べた日が分からない」という声から、「大体夏くらい」と書ける欄も足しました。</p>
+          <p class="quiet">2人専用のため非公開です。画面は見本の記録です。</p>
+        </article>
+        <article class="app">
+          <div class="phone"><img src="images/calc-furusato.webp" alt="年収と家族構成から、ふるさと納税の上限の目安を計算する画面" width="390" height="844" loading="lazy"></div>
+          <div class="seg dark" role="group" aria-label="計算ツールの画面">
+            <button type="button" aria-pressed="true" data-src="images/calc-furusato.webp" data-alt="年収と家族構成から、ふるさと納税の上限の目安を計算する画面">ふるさと納税</button><button type="button" aria-pressed="false" data-src="images/calc-top.webp" data-alt="計算ツールの一覧の画面">一覧</button>
+          </div>
+          <h3>らくらく堂の計算ツール</h3>
+          <p>ふるさと納税の上限、医療費控除、副業の確定申告の要否を、登録なしで計算できるサイトです。入れた数字はどこにも送りません。無料の公開場所を使い、維持費は0円です。</p>
+          <a class="plain" href="https://rakuraku-keisan.pages.dev/" target="_blank" rel="noopener">計算ツールを開く</a>
+        </article>
+      </div>
+      <article class="obs">
+        <img src="images/obs-counter.webp" alt="OBS用の目標カウンターの商品画像" width="800" height="800" loading="lazy">
+        <div>
+          <h3>OBS配信ツール</h3>
+          <p>配信ソフトOBSにURLを貼るだけで動く、目標カウンター、配信ビンゴ、おみくじ、お題スロットなどです。BOOTHで無料版と有料版を出しています。</p>
+          <a class="plain" href="https://syao0211.booth.pm/" target="_blank" rel="noopener">BOOTHのショップを見る</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="price" id="price">
+    <div class="wrap">
+      <div class="head">
+        <h2>料金</h2>
+        <div><p>ココナラに出している価格です。内容が決まっていなくても、困りごとをそのまま送ってください。</p></div>
+      </div>
+      <ul class="menu">
+        <li><h3>Excelの関数エラーを1つ直す</h3><p>「#N/A が出る」「数字が合わない」などのお試しに。</p><a class="see" href="#fix">見本</a><b>1,000<small>円</small></b><a class="plain" href="https://coconala.com/services/4526151" target="_blank" rel="noopener">ココナラで見る</a></li>
+        <li><h3>PDF・画像の表をExcelに入れる</h3><p>A4で3枚まで。最初の数行を先に確認してもらいます。</p><a class="see" href="#transfer">見本</a><b>1,500<small>円</small></b><a class="plain" href="https://coconala.com/services/4526161" target="_blank" rel="noopener">ココナラで見る</a></li>
+        <li><h3>営業リストを30件作る</h3><p>地域と業種を決めて、公開情報から集めます。</p><a class="see" href="#list">見本</a><b>2,000<small>円</small></b><a class="plain" href="https://coconala.com/services/4526162" target="_blank" rel="noopener">ココナラで見る</a></li>
+        <li><h3>データを整理する</h3><p>表記ゆれ、重複、ばらばらの形をそろえます。</p><a class="see" href="#try">見本</a><b>3,000<small>円から</small></b><a class="plain" href="https://coconala.com/services/4525019" target="_blank" rel="noopener">ココナラで見る</a></li>
+        <li><h3>管理表・請求書シートを作る</h3><p>入力するだけで集計される表を、使う人に合わせて。</p><a class="see" href="#leave">見本</a><b>5,000<small>円から</small></b><a class="plain" href="https://coconala.com/services/4525021" target="_blank" rel="noopener">ココナラで見る</a></li>
+        <li><h3>毎回の作業を自動にする</h3><p>関数、マクロ、小さなウェブツールで。</p><a class="see" href="#apps">見本</a><b>6,000<small>円から</small></b><a class="plain" href="https://coconala.com/services/4522130" target="_blank" rel="noopener">ココナラで見る</a></li>
+      </ul>
+
+      <h2 class="second">進め方</h2>
+      <ol class="flow">
+        <li><h3>困りごとを聞く</h3><p>何に困っていて、誰が使うのかをメッセージで教えてください。今のファイルがあれば、それを見ながら進めます。</p></li>
+        <li><h3>形と料金を決める</h3><p>できること・できないこと、納期、料金を短くまとめてお見せします。</p></li>
+        <li><h3>作る</h3><p>AI（Claude）も使って作ります。途中の画面もお見せします。</p></li>
+        <li><h3>使ってみて直す</h3><p>気になった所を直してから納品です。使い方のメモもお付けします。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="profile" id="profile">
+    <div class="wrap">
+      <div class="head">
+        <h2>経歴</h2>
+        <ol class="career">
+          <li><b>2015年〜2023年</b><p>製造業の正社員（約8年）。業務の一部で、Excelの集計とデータ入力を担当。</p></li>
+          <li><b>2024年〜2025年</b><p>貿易事務（約半年）。インボイスなどの書類作成、データ入力、メール対応。</p></li>
+          <li><b>2025年〜2026年</b><p>携帯ショップで販売・接客。端末の販売数は店舗で毎回1位、月の目標を1週間で達成。</p></li>
+          <li><b>現在</b><p>らくらく堂として、Excelの管理表づくり、データ整理、小さなツールの制作を請け負う。</p></li>
+          <li><b>資格</b><p>コンピューター利用技術検定3級、ガス溶接、普通自動車免許</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="order" id="order">
+    <div class="wrap">
+      <div class="head">
+        <h2>その「めんどう」、<br>送ってください。</h2>
+        <div><p>いつもお使いのサイトからどうぞ。やりとりはサイトのメッセージ、お支払いは仮払いなので、お互いに安心です。お返事は原則48時間以内、たいていはもっと早くお送りします。</p></div>
       </div>
       <ul class="doors">
-        <li>
-          <a href="https://coconala.com/users/6414858" target="_blank" rel="noopener">
-            <span class="door-name">ココナラ</span>
-            <span class="door-desc">関数エラー1か所1,000円のお試しから。出品中のサービスを見て、そのまま相談できます。</span>
-            <span class="door-go">プロフィールを開く</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://crowdworks.jp/public/employees/5618149" target="_blank" rel="noopener">
-            <span class="door-name">クラウドワークス</span>
-            <span class="door-desc">プロフィールから「スカウト」や「相談」でご連絡ください。</span>
-            <span class="door-go">プロフィールを開く</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.lancers.jp/profile/rakurakudou0211" target="_blank" rel="noopener">
-            <span class="door-name">ランサーズ</span>
-            <span class="door-desc">Excelの関数エラー修正のパッケージを出しています。プロフィールからご相談もどうぞ。</span>
-            <span class="door-go">プロフィールを開く</span>
-          </a>
-        </li>
+        <li><a href="https://coconala.com/users/6414858" target="_blank" rel="noopener"><b>ココナラ</b><span>1,000円のお試しから。サービスを見て、そのまま相談できます。</span></a></li>
+        <li><a href="https://crowdworks.jp/public/employees/5618149" target="_blank" rel="noopener"><b>クラウドワークス</b><span>プロフィールの「スカウト」や「相談」からご連絡ください。</span></a></li>
+        <li><a href="https://www.lancers.jp/profile/rakurakudou0211" target="_blank" rel="noopener"><b>ランサーズ</b><span>関数エラー修正、管理表、営業リストのパッケージがあります。</span></a></li>
       </ul>
     </div>
   </section>
 </main>
 
 <footer>
-  <p class="foot-brand"><img src="images/logo.png" alt="" width="24" height="24">らくらく堂｜業務効率化・自動化</p>
-  <p class="credit">Mybook検索の本の情報：国立国会図書館サーチ（CC BY 4.0）、出版情報登録センター（JPRO）。表紙：Google Books。味帖の住所検索：© OpenStreetMap contributors。</p>
+  <div class="wrap">
+    <p class="brand"><img src="images/logo.png" alt="" width="24" height="24">らくらく堂</p>
+    <p>Mybook検索の本の情報：国立国会図書館サーチ（CC BY 4.0）、出版情報登録センター（JPRO）。表紙：Google Books。味帖の住所検索：© OpenStreetMap contributors。</p>
+  </div>
 </footer>
 
-<script>
-(function () {
-  var TABLE = [10, 11, 12, 14, 16, 18, 20];
-  var $ = function (id) { return document.getElementById(id); };
-  var input = $('hire');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function addMonths(d, m) {
-    var r = new Date(d.getFullYear(), d.getMonth() + m, d.getDate());
-    if (r.getDate() !== d.getDate()) r.setDate(0);
-    return r;
-  }
-  function monthsBetween(a, b) {
-    var m = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
-    if (b.getDate() < a.getDate()) m--;
-    return m;
-  }
-  function fmt(d) { return d.getFullYear() + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + ('0' + d.getDate()).slice(-2); }
-  function countTo(el, to) {
-    if (reduce) { el.textContent = to; return; }
-    var start = performance.now(), dur = 700;
-    (function step(t) {
-      var p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(to * e);
-      if (p < 1) requestAnimationFrame(step);
-    })(start);
-  }
-  function calc(animate) {
-    var v = input.value, today = new Date(); today.setHours(0, 0, 0, 0);
-    if (!v) { ['o-len', 'o-days', 'o-next', 'o-nextdays'].forEach(function (k) { $(k).textContent = '-'; }); $('o-unit').hidden = true; return; }
-    var p = v.split('-'), hire = new Date(+p[0], +p[1] - 1, +p[2]);
-    var before = hire > today;
-    var m = Math.max(0, monthsBetween(hire, today));
-    $('o-len').textContent = before ? 'まだ入社前' : Math.floor(m / 12) + '年' + (m % 12) + 'か月';
-    var first = addMonths(hire, 6);
-    var n = today < first ? 0 : Math.floor(monthsBetween(first, today) / 12) + 1;
-    var days = $('o-days');
-    if (n === 0) { days.textContent = '未付与'; $('o-unit').hidden = true; }
-    else {
-      $('o-unit').hidden = false;
-      var d = TABLE[Math.min(n, 7) - 1];
-      if (animate) countTo(days, d); else days.textContent = d;
-    }
-    $('o-next').textContent = fmt(addMonths(hire, 6 + 12 * n));
-    $('o-nextdays').textContent = TABLE[Math.min(n + 1, 7) - 1] + '日';
-  }
-  input.addEventListener('input', function () { calc(false); });
-  calc(true);
-
-  var chips = document.querySelectorAll('.chip');
-  var works = document.querySelectorAll('.work[data-kind]');
-  chips.forEach(function (c) {
-    c.addEventListener('click', function () {
-      var f = c.getAttribute('data-f');
-      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
-      works.forEach(function (w) { w.hidden = !(f === 'all' || w.getAttribute('data-kind') === f); });
-    });
-  });
-})();
-</script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
