@@ -292,6 +292,174 @@ var Tidy = (function () {
     draw();
   })();
 
+  /* ===== GASの修理：表示している文字が、そのまま動いているプログラム ===== */
+  (function gas() {
+    var ROWS = [
+      ['会社名', 'メール', '期限', '入金', '状態'],
+      ['さくら商事', 'sakura@example.com', new Date(2026, 11, 10), '', ''],
+      ['みどり工業', 'midori@example.com', new Date(2026, 11, 11), '済', ''],
+      ['あおば', 'aoba@example.com', new Date(2026, 11, 12), '', ''],
+      ['ひかり運送', 'hikari@example.com', '12月中旬', '', ''],
+      ['つばめ', 'tsubame@example.com', new Date(2026, 11, 15), '', '']
+    ];
+    var data, mails, runs, mode = 'before';
+
+    // Googleの機能の代わり。メールは送らず、届いた数だけ数える
+    var SpreadsheetApp = { getActive: function () { return { getSheetByName: function () { return {
+      getDataRange: function () { return { getValues: function () { return data.map(function (r) { return r.slice(); }); } }; },
+      getRange: function (r, c) { return { setValue: function (v) { data[r - 1][c - 1] = v; } }; }
+    }; } }; } };
+    var MailApp = { sendEmail: function (to) { mails.push(to); } };
+
+    var code = {
+      before: function sendReminders() {
+        const sheet = SpreadsheetApp.getActive().getSheetByName('請求');
+        const rows = sheet.getDataRange().getValues();
+
+        for (let i = 1; i < rows.length; i++) {
+          const [name, mail, due, paid] = rows[i];
+          if (paid) continue;
+
+          if (due.getTime() < Date.now()) {
+            MailApp.sendEmail(mail, 'お支払い期限のお知らせ', name + ' 様');
+          }
+        }
+      },
+      after: function sendReminders() {
+        const sheet = SpreadsheetApp.getActive().getSheetByName('請求');
+        const rows = sheet.getDataRange().getValues();
+
+        for (let i = 1; i < rows.length; i++) {
+          const [name, mail, due, paid, status] = rows[i];
+          if (paid || status === '送信済み') continue;
+
+          const cell = sheet.getRange(i + 1, 5);
+          if (!(due instanceof Date)) {
+            cell.setValue('期限を要確認');
+            continue;
+          }
+          if (due.getTime() < Date.now()) {
+            MailApp.sendEmail(mail, 'お支払い期限のお知らせ', name + ' 様');
+            cell.setValue('送信済み');
+          }
+        }
+      }
+    };
+    function lines(f) {
+      var l = f.toString().split('\n'), pad = l[l.length - 1].match(/^ */)[0].length;
+      return l.map(function (s, i) { return i ? s.slice(pad) : s; });
+    }
+
+    function drawCode(error) {
+      var box = $('gas-code'), old = lines(code.before);
+      box.textContent = '';
+      lines(code[mode]).forEach(function (s) {
+        var bad = error && s.indexOf('due.getTime()') >= 0, changed = mode === 'after' && s.trim() && old.indexOf(s) < 0 && s.trim().length > 1;
+        box.appendChild(el('span', bad ? 'bad' : changed ? 'new' : '', s || ' '));
+      });
+    }
+    function drawTable() {
+      var b = $('gas-rows'); b.textContent = '';
+      data.slice(1).forEach(function (r) {
+        var n = mails.filter(function (m) { return m === r[1]; }).length, tr = el('tr', r[4] === '期限を要確認' ? 'check' : '');
+        tr.appendChild(el('td', '', r[0]));
+        tr.appendChild(el('td', '', r[2] instanceof Date ? r[2].getMonth() + 1 + '/' + r[2].getDate() : r[2]));
+        tr.appendChild(el('td', '', r[3] || '未'));
+        tr.appendChild(el('td', n > 1 ? 'warn' : n ? 'ok' : '', n ? n + '通' : r[4] || (runs && !r[3] ? '届いていない' : '-')));
+        if (runs && !n && !r[3] || r[4] === '期限を要確認') tr.lastChild.className = 'warn';
+        b.appendChild(tr);
+      });
+    }
+    function reset() {
+      data = ROWS.map(function (r) { return r.slice(); }); mails = []; runs = 0;
+      drawCode(false); drawTable(); $('gas-run').textContent = '実行する';
+      $('gas-log').className = 'log'; $('gas-log').textContent = mode === 'before' ? '期限を過ぎた会社にメールを送るプログラムです。実行してみてください。' : '金色の行が、直した所です。実行してみてください。';
+    }
+    $('gas-run').addEventListener('click', function () {
+      var was = mails.length, error = '', log = $('gas-log');
+      runs++;
+      try { code[mode](); } catch (e) { error = String(e.message).split('. (')[0]; }
+      var sent = mails.length - was;
+      drawCode(!!error); drawTable(); this.textContent = 'もう一度実行する'; log.className = error ? 'log error' : 'log done';
+      log.textContent = error
+        ? 'TypeError: ' + error + '\n' + (runs < 2 ? '期限に「12月中旬」と文字が入っていて、' + sent + '通送った所で止まりました。つばめには届きません。もう一度実行すると…' : '同じ2社に、また届いてしまいました。')
+        : runs < 2 ? '最後まで動き、' + sent + '通送りました。日付でない1件は飛ばして「要確認」と残します。もう一度実行すると…' : sent + '通。送った会社には、二度と送りません。';
+    });
+    all('[data-gas]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        mode = b.getAttribute('data-gas');
+        all('[data-gas]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        reset();
+      });
+    });
+    reset();
+  })();
+
+  /* ===== 目標だるま：押すとコメントが届き、5件で目が入る ===== */
+  (function daruma() {
+    var GOAL = 5, NAMES = ['はなさん', 'りくさん', 'もちさん', 'そらさん', 'ゆずさん'];
+    var doll = $('doll'), btn = $('doll-btn'), count = 0, shown = 0, tilt = 0, speed = 0, phase = 0, raf = 0, last = 0;
+    doll.innerHTML = darumaSVG('shu', '福');
+    var wave = doll.querySelector('.wave'), sway = doll.querySelector('.sway'), eye = doll.querySelector('.eye2');
+    function paint() { wave.setAttribute('d', waveD(shown, phase, raf ? 8 : 5)); sway.style.transform = 'rotate(' + tilt.toFixed(2) + 'deg)'; }
+    function tick(t) {
+      var dt = Math.min(.033, (t - last) / 1000); last = t;
+      speed += (-90 * tilt - 3.4 * speed) * dt; tilt += speed * dt; phase += dt * 4;
+      shown += (count / GOAL - shown) * Math.min(1, dt * 5);
+      var live = Math.abs(tilt) > .05 || Math.abs(speed) > .3 || Math.abs(count / GOAL - shown) > .001;
+      if (!live) { tilt = speed = 0; shown = count / GOAL; }
+      raf = live ? requestAnimationFrame(tick) : 0; paint();
+    }
+    function move(k) {
+      if (reduce) { shown = count / GOAL; paint(); return; }
+      speed += k; if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }
+    function tag(name) {
+      if (reduce) return;
+      var t = el('span', 'tag', name); doll.appendChild(t);
+      t.addEventListener('animationend', function () { t.remove(); });
+    }
+    function confetti() {
+      if (reduce) return;
+      for (var i = 0; i < 36; i++) {
+        var p = el('i', 'bit'); p.style.cssText = 'left:' + (i * 37 % 100) + '%;background:' + ['#e9bd57', '#d3282f', '#fff'][i % 3] + ';animation-delay:' + (i % 9) * 60 + 'ms;animation-duration:' + (1300 + i * 53 % 900) + 'ms';
+        p.addEventListener('animationend', function () { this.remove(); }); $('doll-stage').appendChild(p);
+      }
+    }
+    btn.addEventListener('click', function () {
+      if (count >= GOAL) { count = 0; eye.setAttribute('transform', 'scale(0)'); }
+      else { tag(NAMES[count]); count++; }
+      if (count === GOAL) { eye.setAttribute('transform', 'scale(1)'); confetti(); }
+      $('doll-now').textContent = count === GOAL ? '目標達成！' : count + ' / ' + GOAL + '件';
+      btn.textContent = count === GOAL ? 'はじめから' : 'コメントを送る';
+      move(count % 2 ? 62 : -62);
+    });
+    paint();
+  })();
+
+  /* ===== 相談の文章を作る ===== */
+  (function ask() {
+    var form = $('ask'), out = $('ask-out'), copy = $('ask-copy');
+    var DETAIL = {
+      '数式やマクロの修理': '・いつから、何をすると起きるか：\n・本当はこうなってほしい：',
+      '手作業の自動化': '・今の手順：\n・どのくらいの回数か（毎日、毎月など）：',
+      'データの整理・入力': '・だいたいの件数か枚数：\n・どんな形にしたいか：',
+      '小さなアプリやツール': '・だれが、どこで使うか：\n・いちばんほしい機能：'
+    };
+    function draw() {
+      var v = function (n) { return form.querySelector('[name=' + n + ']:checked').value; };
+      out.value = 'はじめまして。ポートフォリオを見て連絡しました。\n' + v('what') + 'をお願いできるか相談したいです。\n\n・使っているもの：' + v('tool') + '\n・希望の時期：' + v('when') + '\n' + DETAIL[v('what')] + '\n\nできるかどうかと、料金の目安を教えてください。';
+    }
+    form.addEventListener('change', function (e) { if (e.target.name) draw(); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    copy.addEventListener('click', function () {
+      var say = function (s) { copy.textContent = s; setTimeout(function () { copy.textContent = '文章をコピー'; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(out.value).then(function () { say('コピーしました'); }, function () { out.select(); say('選んだ文章をコピーしてください'); });
+      else { out.select(); say('選んだ文章をコピーしてください'); }
+    });
+    draw();
+  })();
+
   /* ===== 有給の計算 ===== */
   (function leave() {
     var DAYS = [10, 11, 12, 14, 16, 18, 20], input = $('hire'), stairs = $('stairs');
