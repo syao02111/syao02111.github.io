@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>らくらく堂｜業務効率化・自動化のポートフォリオ</title>
-<meta name="description" content="Excelの関数・管理表づくり、データ整理やリスト作成、スマホで使える小さなツールの制作を請け負う「らくらく堂」の作品集です。Excelの見本はこのページで触れます。ご依頼はココナラ・クラウドワークス・ランサーズから。">
+<meta name="description" content="Excel・GASの修理と自動化、管理表づくり、データ整理やリスト作成、スマホで使える小さなツールの制作を請け負う「らくらく堂」の作品集です。Excelの見本はこのページで触れます。ご依頼はココナラ・クラウドワークス・ランサーズから。">
 <meta property="og:title" content="らくらく堂｜業務効率化・自動化のポートフォリオ">
 <meta property="og:description" content="手作業の「めんどう」を、仕組みで片づけます。Excel・データ整理・小さなツールの、触れる作品集。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://syao02111.github.io/images/og.png?v=6">
+<link rel="canonical" href="https://syao02111.github.io/">
 <meta property="og:url" content="https://syao02111.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121730">
@@ -18,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -38,7 +39,7 @@
     <div class="hero-head">
       <h1><span>手作業の「めんどう」を、</span><span>仕組みで片づけます。</span></h1>
       <div class="hero-side">
-        <p>Excelの修正と管理表づくり、データの整理、小さなツールの制作を請け負う「らくらく堂」です。Excelの見本はぜんぶ、このページで触れます。</p>
+        <p>Excel・GASの修理と自動化、データの整理、小さなツールの制作を請け負う「らくらく堂」です。見本は、このページで触って確かめられます。</p>
         <p class="hero-links"><a class="btn" href="#order">依頼の窓口を見る</a><a class="plain" href="#works">見本に触る</a></p>
       </div>
     </div>
@@ -109,7 +110,40 @@
     </div>
   </section>
 
-  <section class="work" id="leave">
+  <section class="work" id="gas">
+    <div class="wrap">
+      <div class="head">
+        <h2><span>止まったGASを</span><span>直す</span></h2>
+        <div>
+          <p>スプレッドシートを動かすプログラム（GAS）が途中で止まり、同じ相手に二重でメールが届く。よくある2つの故障です。「実行する」を押すと、表示しているプログラムがその場で本当に動きます。</p>
+          <p class="quiet">会社は架空です。メールは送らず、届くはずの数だけ数えます。</p>
+        </div>
+      </div>
+      <div class="gas">
+        <div class="editor">
+          <div class="editor-top">
+            <div class="seg dark" role="group" aria-label="修正前と修正後の切り替え">
+              <button type="button" data-gas="before" aria-pressed="true">修正前</button><button type="button" data-gas="after" aria-pressed="false">修正後</button>
+            </div>
+            <button type="button" class="btn" id="gas-run">実行する</button>
+          </div>
+          <pre class="scroll" tabindex="0" aria-label="プログラム"><code id="gas-code"></code></pre>
+        </div>
+        <div class="result">
+          <table class="grid">
+            <thead><tr><th>会社名</th><th>期限</th><th>入金</th><th>届いたメール</th></tr></thead>
+            <tbody id="gas-rows"></tbody>
+          </table>
+          <p class="log" id="gas-log" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="notes">
+        <p>止まった1か所だけでなく、同じ理由でまた止まらないように直します。直せるかどうかは、ご購入の前にお返事します。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="work tint" id="leave">
     <div class="wrap">
       <div class="head">
         <h2>有給の残りを数えない</h2>
@@ -132,6 +166,8 @@
           <figcaption>勤続年数ごとの付与日数。労働基準法の基本の決まりで、出勤率8割以上の場合です。</figcaption>
         </figure>
       </div>
+      <details class="more">
+        <summary>管理表の「一覧」シートを見る</summary>
       <div class="scroll" tabindex="0" role="region" aria-label="有給休暇管理シートの一覧">
         <table class="grid">
           <caption>管理表の「一覧」シートから（氏名は架空、基準日 2026年12月11日）</caption>
@@ -145,13 +181,14 @@
           </tbody>
         </table>
       </div>
+      </details>
       <div class="notes">
         <p>年5日の取得が足りない人は赤く出ます。Excelで作っていて、Googleスプレッドシートにも移せます。</p>
       </div>
     </div>
   </section>
 
-  <section class="work tint" id="transfer">
+  <section class="work" id="transfer">
     <div class="wrap">
       <div class="head">
         <h2>紙の明細をExcelに移す</h2>
@@ -194,7 +231,7 @@
     </div>
   </section>
 
-  <section class="work" id="list">
+  <section class="work tint" id="list">
     <div class="wrap">
       <div class="head">
         <h2><span>営業先を調べて</span><span>リストにする</span></h2>
@@ -226,7 +263,7 @@
     <div class="wrap">
       <div class="head">
         <h2>表で足りなければ、<br>道具を作る</h2>
-        <div><p>スマホで開くだけで使える、小さなアプリとツールです。どれも実際に使われているか、公開・販売しているものです。</p></div>
+        <div><p>スマホで開くだけで使える、小さなアプリとツールです。友人が使っているものと、公開・販売しているツールの一部です。</p></div>
       </div>
       <div class="app-row">
         <article class="app">
@@ -258,10 +295,16 @@
         </article>
       </div>
       <article class="obs">
-        <img src="images/obs-counter.webp" alt="OBS用の目標カウンターの商品画像" width="800" height="800" loading="lazy">
+        <div class="doll-stage" id="doll-stage">
+          <div class="doll" id="doll" aria-hidden="true"></div>
+          <p id="doll-now" aria-live="polite">0 / 5件</p>
+          <button type="button" class="btn" id="doll-btn">コメントを送る</button>
+        </div>
         <div>
-          <h3>OBS配信ツール</h3>
-          <p>配信ソフトOBSにURLを貼るだけで動く、目標カウンター、配信ビンゴ、おみくじ、お題スロットなどです。BOOTHで無料版と有料版を出しています。</p>
+          <h3>目標だるま</h3>
+          <p>配信のコメントが届くたびに色がたまり、目標に届くと目が入るカウンターです。だるまの絵も動きも、画像を使わずプログラムで描いています。ボタンを押して、5件届けてみてください。</p>
+          <h3>ほかのOBS配信ツール</h3>
+          <p>配信ソフトOBSにURLを貼るだけで動く、目標カウンター、配信ビンゴ、おみくじ、お題スロットなどを、BOOTHで無料版と有料版に分けて出しています。</p>
           <a class="plain" href="https://syao0211.booth.pm/" target="_blank" rel="noopener">BOOTHのショップを見る</a>
         </div>
       </article>
@@ -272,15 +315,18 @@
     <div class="wrap">
       <div class="head">
         <h2>料金</h2>
-        <div><p>ココナラに出している価格です。内容が決まっていなくても、困りごとをそのまま送ってください。</p></div>
+        <div><p>ココナラに出している税抜の価格です。内容が決まっていなくても、困りごとをそのまま送ってください。</p></div>
       </div>
       <ul class="menu">
         <li><h3>Excelの関数エラーを1つ直す</h3><p>「#N/A が出る」「数字が合わない」などのお試しに。</p><a class="see" href="#fix">見本</a><b>1,000<small>円</small></b><a class="plain" href="https://coconala.com/services/4526151" target="_blank" rel="noopener">ココナラで見る</a></li>
         <li><h3>PDF・画像の表をExcelに入れる</h3><p>A4で3枚まで。最初の数行を先に確認してもらいます。</p><a class="see" href="#transfer">見本</a><b>1,500<small>円</small></b><a class="plain" href="https://coconala.com/services/4526161" target="_blank" rel="noopener">ココナラで見る</a></li>
         <li><h3>営業リストを30件作る</h3><p>地域と業種を決めて、公開情報から集めます。</p><a class="see" href="#list">見本</a><b>2,000<small>円</small></b><a class="plain" href="https://coconala.com/services/4526162" target="_blank" rel="noopener">ココナラで見る</a></li>
         <li><h3>データを整理する</h3><p>表記ゆれ、重複、ばらばらの形をそろえます。</p><a class="see" href="#try">見本</a><b>3,000<small>円から</small></b><a class="plain" href="https://coconala.com/services/4525019" target="_blank" rel="noopener">ココナラで見る</a></li>
+        <li><h3>止まったExcel・マクロ・GASを直す</h3><p>ファイルを受け取ってから48時間以内。直せなければ料金はかかりません。</p><a class="see" href="#gas">見本</a><b>5,000<small>円から</small></b><a class="plain" href="https://coconala.com/services/4526150" target="_blank" rel="noopener">ココナラで見る</a></li>
         <li><h3>管理表・請求書シートを作る</h3><p>入力するだけで集計される表を、使う人に合わせて。</p><a class="see" href="#leave">見本</a><b>5,000<small>円から</small></b><a class="plain" href="https://coconala.com/services/4525021" target="_blank" rel="noopener">ココナラで見る</a></li>
+        <li><h3>OBSの配信ウィジェットを作る</h3><p>カウンターやタイマーなどを、企画と画面に合わせて。</p><a class="see" href="#doll-stage">見本</a><b>5,000<small>円から</small></b><a class="plain" href="https://coconala.com/services/4526143" target="_blank" rel="noopener">ココナラで見る</a></li>
         <li><h3>毎回の作業を自動にする</h3><p>関数、マクロ、小さなウェブツールで。</p><a class="see" href="#apps">見本</a><b>6,000<small>円から</small></b><a class="plain" href="https://coconala.com/services/4522130" target="_blank" rel="noopener">ココナラで見る</a></li>
+        <li><h3>小さなWebアプリを作る</h3><p>見積り計算、記録、検索など。スマホで開くだけで使えます。</p><a class="see" href="#apps">見本</a><b>30,000<small>円から</small></b><a class="plain" href="https://coconala.com/services/4526164" target="_blank" rel="noopener">ココナラで見る</a></li>
       </ul>
 
       <h2 class="second">進め方</h2>
@@ -301,7 +347,7 @@
           <li><b>2015年〜2023年</b><p>製造業の正社員（約8年）。業務の一部で、Excelの集計とデータ入力を担当。</p></li>
           <li><b>2024年〜2025年</b><p>貿易事務（約半年）。インボイスなどの書類作成、データ入力、メール対応。</p></li>
           <li><b>2025年〜2026年</b><p>携帯ショップで販売・接客。端末の販売数は店舗で毎回1位、月の目標を1週間で達成。</p></li>
-          <li><b>現在</b><p>らくらく堂として、Excelの管理表づくり、データ整理、小さなツールの制作を請け負う。</p></li>
+          <li><b>現在</b><p>らくらく堂として、Excel・GASの修理と自動化、データ整理、小さなツールの制作を請け負う。2026年12月、ランサーズで最初の納品をして「満足」の評価をもらいました。</p></li>
           <li><b>資格</b><p>コンピューター利用技術検定3級、ガス溶接、普通自動車免許</p></li>
         </ol>
       </div>
@@ -314,6 +360,21 @@
         <h2>その「めんどう」、<br>送ってください。</h2>
         <div><p>いつもお使いのサイトからどうぞ。やりとりはサイトのメッセージ、お支払いは仮払いなので、お互いに安心です。お返事は原則48時間以内、たいていはもっと早くお送りします。</p></div>
       </div>
+      <form class="ask" id="ask">
+        <div>
+          <h3>相談の文章を作る</h3>
+          <p>近いものを選ぶと、そのまま送れる文章になります。</p>
+          <fieldset><legend>頼みたいこと</legend><label><input type="radio" name="what" value="数式やマクロの修理" checked><span>数式やマクロの修理</span></label><label><input type="radio" name="what" value="手作業の自動化"><span>手作業の自動化</span></label><label><input type="radio" name="what" value="データの整理・入力"><span>データの整理・入力</span></label><label><input type="radio" name="what" value="小さなアプリやツール"><span>小さなアプリやツール</span></label></fieldset>
+          <fieldset><legend>使っているもの</legend><label><input type="radio" name="tool" value="Excel" checked><span>Excel</span></label><label><input type="radio" name="tool" value="スプレッドシート"><span>スプレッドシート</span></label><label><input type="radio" name="tool" value="紙・PDF"><span>紙・PDF</span></label><label><input type="radio" name="tool" value="まだない"><span>まだない</span></label></fieldset>
+          <fieldset><legend>希望の時期</legend><label><input type="radio" name="when" value="2〜3日のうち" checked><span>2〜3日のうち</span></label><label><input type="radio" name="when" value="1〜2週間"><span>1〜2週間</span></label><label><input type="radio" name="when" value="急がない"><span>急がない</span></label></fieldset>
+        </div>
+        <div class="ask-text">
+          <label for="ask-out">送る文章（書き足せます）</label>
+          <textarea id="ask-out" rows="11"></textarea>
+          <button type="button" class="btn" id="ask-copy">文章をコピー</button>
+        </div>
+      </form>
+      <p class="ask-next">コピーしたら、お使いのサイトを開いてメッセージに貼ってください。</p>
       <ul class="doors">
         <li><a href="https://coconala.com/users/6414858" target="_blank" rel="noopener"><b>ココナラ</b><span>1,000円のお試しから。サービスを見て、そのまま相談できます。</span></a></li>
         <li><a href="https://crowdworks.jp/public/employees/5618149" target="_blank" rel="noopener"><b>クラウドワークス</b><span>プロフィールの「スカウト」や「相談」からご連絡ください。</span></a></li>
@@ -330,6 +391,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=6"></script>
+<script src="daruma.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
